@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<repoprobe_context project="sample-ts-app" score="66" grade="D" generated_at="2026-12-28T07:48:29.828Z">
+  <overview>
+    <stats files="8" code_lines="75" bytes="2621" cycles="2" unused_files="1" unused_exports="4" unused_deps="2" security_findings="6" sensitive_files_skipped="0" />
+    <languages><language name="typescript" percentage="100" files="8" /></languages>
+  </overview>
+  <directory_tree>
+└── src/
+    ├── legacy/
+    │   └── oldFormatter.ts (6L)
+    ├── models/
+    │   ├── team.ts (5L)
+    │   └── user.ts (6L, in:3)
+    ├── services/
+    │   ├── auth.ts (11L)
+    │   └── billing.ts (24L)
+    ├── utils/
+    │   ├── index.ts (1L)
+    │   └── pricing.ts (15L)
+    └── index.ts (7L, entry)
+  </directory_tree>
+  <architecture>
+    <hub file="src/models/user.ts" fan_in="3" fan_out="1" blast_radius="4" />
+    <hub file="src/services/billing.ts" fan_in="2" fan_out="3" blast_radius="2" />
+    <hub file="src/utils/index.ts" fan_in="2" fan_out="1" blast_radius="3" />
+    <cycle type="runtime">src/services/auth.ts -&gt; src/services/billing.ts -&gt; src/services/auth.ts</cycle>
+    <cycle type="type-only">src/models/team.ts -&gt; src/models/user.ts -&gt; src/models/team.ts</cycle>
+  </architecture>
+  <modules>
+    <module path="src/index.ts" lang="typescript" lines="7" entrypoint="true" fan_in="0" imports="src/models/user.ts,src/services/billing.ts,src/utils/index.ts">
+      <export name="runCheckout" kind="function" line="6">export function runCheckout(user: User, amounts: number[]): string</export>
+    </module>
+    <module path="src/models/user.ts" lang="typescript" lines="6" entrypoint="false" fan_in="3" imports="src/models/team.ts">
+      <export name="User" kind="interface" line="3">export interface User { id: string; email: string; team?: Team }</export>
+    </module>
+    <module path="src/services/billing.ts" lang="typescript" lines="24" entrypoint="false" fan_in="2" imports="src/models/user.ts,src/services/auth.ts,src/utils/index.ts">
+      <export name="Invoice" kind="interface" line="6">export interface Invoice { id: string; userId: string; total: number }</export>
+      <export name="createInvoice" kind="function" line="12">export function createInvoice(user: User, amounts: number[]): Invoice</export>
+      <export name="getBillingTier" kind="function" line="22">export function getBillingTier(userId: string): string</export>
+      <export name="syncExternalLedger" kind="function" line="26">export async function syncExternalLedger(invoice: Invoice): Promise&lt;void&gt;</export>
+    </module>
+    <module path="src/utils/index.ts" lang="typescript" lines="1" entrypoint="false" fan_in="2" imports="src/utils/pricing.ts">
+      <export name="applyTax" kind="re-export" line="1">export { applyTax } from &apos;./pricing.js&apos;</export>
+      <export name="formatCurrency" kind="re-export" line="1">export { formatCurrency } from &apos;./pricing.js&apos;</export>
+      <export name="sumAmounts" kind="re-export" line="1">export { sumAmounts } from &apos;./pricing.js&apos;</export>
+    </module>
+    <module path="src/utils/pricing.ts" lang="typescript" lines="15" entrypoint="false" fan_in="1" imports="">
+      <export name="sumAmounts" kind="function" line="4">export function sumAmounts(amounts: number[]): number</export>
+      <export name="applyTax" kind="function" line="8">export function applyTax(subtotal: number, rate: number): number</export>
+      <export name="formatCurrency" kind="function" line="12">export function formatCurrency(amount: number): string</export>
+      <export name="calculateLegacyDiscount" kind="function" line="18">export function calculateLegacyDiscount(amount: number): number</export>
+    </module>
+    <module path="src/services/auth.ts" lang="typescript" lines="11" entrypoint="false" fan_in="1" imports="src/services/billing.ts">
+      <export name="Session" kind="interface" line="3">export interface Session { token: string; tier: string }</export>
+      <export name="getActiveSession" kind="function" line="8">export function getActiveSession(userId: string): Session</export>
+    </module>
+    <module path="src/models/team.ts" lang="typescript" lines="5" entrypoint="false" fan_in="1" imports="src/models/user.ts">
+      <export name="Team" kind="interface" line="3">export interface Team { id: string; members: User[] }</export>
+    </module>
+    <module path="src/legacy/oldFormatter.ts" lang="typescript" lines="6" entrypoint="false" fan_in="0" imports="">
+      <export name="formatLegacyDate" kind="function" line="2">export function formatLegacyDate(input: string): string</export>
+      <export name="evaluateDynamicRule" kind="function" line="6">export function evaluateDynamicRule(expr: string): unknown</export>
+    </module>
+  </modules>
+  <budget estimated_tokens="1266" max_tokens="16000" files_included="8" files_total="8" truncated="false" />
+</repoprobe_context>

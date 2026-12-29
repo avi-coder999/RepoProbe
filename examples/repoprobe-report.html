@@ -1,0 +1,983 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RepoProbe — sample-ts-app (66/100 D)</title>
+  <style>/*! tailwindcss v4.3.5 | MIT License | https://tailwindcss.com */
+@layer properties{@supports (((-webkit-hyphens:none)) and (not (margin-trim:block))) or ((-moz-orient:inline) and (not (color:rgb(from red r g b)))){*,:before,:after,::backdrop{--tw-rotate-x:initial;--tw-rotate-y:initial;--tw-rotate-z:initial;--tw-skew-x:initial;--tw-skew-y:initial;--tw-space-y-reverse:0;--tw-divide-y-reverse:0;--tw-border-style:solid;--tw-gradient-position:initial;--tw-gradient-from:#0000;--tw-gradient-via:#0000;--tw-gradient-to:#0000;--tw-gradient-stops:initial;--tw-gradient-via-stops:initial;--tw-gradient-from-position:0%;--tw-gradient-via-position:50%;--tw-gradient-to-position:100%;--tw-leading:initial;--tw-font-weight:initial;--tw-tracking:initial;--tw-shadow:0 0 #0000;--tw-shadow-color:initial;--tw-shadow-alpha:100%;--tw-inset-shadow:0 0 #0000;--tw-inset-shadow-color:initial;--tw-inset-shadow-alpha:100%;--tw-ring-color:initial;--tw-ring-shadow:0 0 #0000;--tw-inset-ring-color:initial;--tw-inset-ring-shadow:0 0 #0000;--tw-ring-inset:initial;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-offset-shadow:0 0 #0000;--tw-blur:initial;--tw-brightness:initial;--tw-contrast:initial;--tw-grayscale:initial;--tw-hue-rotate:initial;--tw-invert:initial;--tw-opacity:initial;--tw-saturate:initial;--tw-sepia:initial;--tw-drop-shadow:initial;--tw-drop-shadow-color:initial;--tw-drop-shadow-alpha:100%;--tw-drop-shadow-size:initial}}}@layer theme{:root,:host{--font-sans:ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;--font-mono:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;--color-orange-300:oklch(83.7% .128 66.29);--color-orange-500:oklch(70.5% .213 47.604);--color-amber-200:oklch(92.4% .12 95.746);--color-amber-300:oklch(87.9% .169 91.605);--color-amber-400:oklch(82.8% .189 84.429);--color-amber-500:oklch(76.9% .188 70.08);--color-emerald-300:oklch(84.5% .143 164.978);--color-emerald-400:oklch(76.5% .177 163.223);--color-emerald-500:oklch(69.6% .17 162.48);--color-cyan-300:oklch(86.5% .127 207.078);--color-cyan-400:oklch(78.9% .154 211.53);--color-cyan-500:oklch(71.5% .143 215.221);--color-sky-300:oklch(82.8% .111 230.318);--color-sky-400:oklch(74.6% .16 232.661);--color-sky-500:oklch(68.5% .169 237.323);--color-violet-400:oklch(70.2% .183 293.541);--color-rose-300:oklch(81% .117 11.638);--color-rose-400:oklch(71.2% .194 13.428);--color-rose-500:oklch(64.5% .246 16.439);--color-slate-100:oklch(96.8% .007 247.896);--color-slate-200:oklch(92.9% .013 255.508);--color-slate-300:oklch(86.9% .022 252.894);--color-slate-400:oklch(70.4% .04 256.788);--color-slate-500:oklch(55.4% .046 257.417);--color-slate-700:oklch(37.2% .044 257.287);--color-slate-800:oklch(27.9% .041 260.031);--color-slate-900:oklch(20.8% .042 265.755);--color-slate-950:oklch(12.9% .042 264.695);--color-white:#fff;--spacing:.25rem;--container-7xl:80rem;--text-xs:.75rem;--text-xs--line-height:calc(1 / .75);--text-sm:.875rem;--text-sm--line-height:calc(1.25 / .875);--text-lg:1.125rem;--text-lg--line-height:calc(1.75 / 1.125);--text-2xl:1.5rem;--text-2xl--line-height:calc(2 / 1.5);--font-weight-medium:500;--font-weight-semibold:600;--font-weight-bold:700;--tracking-tight:-.025em;--tracking-wider:.05em;--leading-relaxed:1.625;--radius-sm:.25rem;--radius-lg:.5rem;--radius-xl:.75rem;--radius-2xl:1rem;--default-transition-duration:.15s;--default-transition-timing-function:cubic-bezier(.4, 0, .2, 1);--default-font-family:var(--font-sans);--default-mono-font-family:var(--font-mono)}}@layer base{*,:after,:before,::backdrop{box-sizing:border-box;border:0 solid;margin:0;padding:0}::file-selector-button{box-sizing:border-box;border:0 solid;margin:0;padding:0}html,:host{-webkit-text-size-adjust:100%;tab-size:4;line-height:1.5;font-family:var(--default-font-family,-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", "Noto Sans", Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji");font-feature-settings:var(--default-font-feature-settings,normal);font-variation-settings:var(--default-font-variation-settings,normal);-webkit-tap-highlight-color:transparent}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;-webkit-text-decoration:inherit;-webkit-text-decoration:inherit;-webkit-text-decoration:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,samp,pre{font-family:var(--default-mono-font-family,ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace);font-feature-settings:var(--default-mono-font-feature-settings,normal);font-variation-settings:var(--default-mono-font-variation-settings,normal);font-size:1em}small{font-size:80%}sub,sup{vertical-align:baseline;font-size:75%;line-height:0;position:relative}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}:-moz-focusring:where(:not(iframe)){outline:auto}progress{vertical-align:baseline}summary{display:list-item}ol,ul,menu{list-style:none}img,svg,video,canvas,audio,iframe,embed,object{vertical-align:middle;display:block}img,video{max-width:100%;height:auto}button,input,select,optgroup,textarea{font:inherit;font-feature-settings:inherit;font-variation-settings:inherit;letter-spacing:inherit;color:inherit;opacity:1;background-color:#0000;border-radius:0}::file-selector-button{font:inherit;font-feature-settings:inherit;font-variation-settings:inherit;letter-spacing:inherit;color:inherit;opacity:1;background-color:#0000;border-radius:0}:where(select:is([multiple],[size])) optgroup{font-weight:bolder}:where(select:is([multiple],[size])) optgroup option{padding-inline-start:20px}::file-selector-button{margin-inline-end:4px}::placeholder{opacity:1}@supports (not ((-webkit-appearance:-apple-pay-button))) or (contain-intrinsic-size:1px){::placeholder{color:currentColor}@supports (color:color-mix(in lab, red, red)){::placeholder{color:color-mix(in oklab, currentcolor 50%, transparent)}}}textarea{resize:vertical}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-date-and-time-value{min-height:1lh;text-align:inherit}::-webkit-datetime-edit{display:inline-flex}::-webkit-datetime-edit-fields-wrapper{padding:0}::-webkit-datetime-edit{padding-block:0}::-webkit-datetime-edit-year-field{padding-block:0}::-webkit-datetime-edit-month-field{padding-block:0}::-webkit-datetime-edit-day-field{padding-block:0}::-webkit-datetime-edit-hour-field{padding-block:0}::-webkit-datetime-edit-minute-field{padding-block:0}::-webkit-datetime-edit-second-field{padding-block:0}::-webkit-datetime-edit-millisecond-field{padding-block:0}::-webkit-datetime-edit-meridiem-field{padding-block:0}::-webkit-calendar-picker-indicator{line-height:1}:-moz-ui-invalid{box-shadow:none}button,input:where([type=button],[type=reset],[type=submit]){appearance:button}::file-selector-button{appearance:button}::-webkit-inner-spin-button{height:auto}::-webkit-outer-spin-button{height:auto}[hidden]:where(:not([hidden=until-found])){display:none!important}}@layer components;@layer utilities{.invisible{visibility:hidden}.visible{visibility:visible}.fixed{position:fixed}.relative{position:relative}.static{position:static}.mx-auto{margin-inline:auto}.mt-1{margin-top:var(--spacing)}.mt-1\.5{margin-top:calc(var(--spacing) * 1.5)}.mt-3{margin-top:calc(var(--spacing) * 3)}.mt-8{margin-top:calc(var(--spacing) * 8)}.mr-2{margin-right:calc(var(--spacing) * 2)}.mb-1{margin-bottom:var(--spacing)}.mb-1\.5{margin-bottom:calc(var(--spacing) * 1.5)}.mb-2{margin-bottom:calc(var(--spacing) * 2)}.mb-3{margin-bottom:calc(var(--spacing) * 3)}.mb-4{margin-bottom:calc(var(--spacing) * 4)}.mb-5{margin-bottom:calc(var(--spacing) * 5)}.mb-6{margin-bottom:calc(var(--spacing) * 6)}.ml-2{margin-left:calc(var(--spacing) * 2)}.ml-auto{margin-left:auto}.block{display:block}.contents{display:contents}.flex{display:flex}.grid{display:grid}.hidden{display:none}.inline{display:inline}.inline-block{display:inline-block}.inline-flex{display:inline-flex}.table{display:table}.h-2{height:calc(var(--spacing) * 2)}.h-2\.5{height:calc(var(--spacing) * 2.5)}.h-3{height:calc(var(--spacing) * 3)}.h-6{height:calc(var(--spacing) * 6)}.h-10{height:calc(var(--spacing) * 10)}.h-full{height:100%}.max-h-28{max-height:calc(var(--spacing) * 28)}.max-h-72{max-height:calc(var(--spacing) * 72)}.max-h-\[600px\]{max-height:600px}.min-h-screen{min-height:100vh}.w-2{width:calc(var(--spacing) * 2)}.w-2\.5{width:calc(var(--spacing) * 2.5)}.w-6{width:calc(var(--spacing) * 6)}.w-10{width:calc(var(--spacing) * 10)}.w-48{width:calc(var(--spacing) * 48)}.w-72{width:calc(var(--spacing) * 72)}.w-full{width:100%}.max-w-7xl{max-width:var(--container-7xl)}.min-w-0{min-width:0}.flex-1{flex:1}.shrink-0{flex-shrink:0}.transform{transform:var(--tw-rotate-x, ) var(--tw-rotate-y, ) var(--tw-rotate-z, ) var(--tw-skew-x, ) var(--tw-skew-y, )}.cursor-pointer{cursor:pointer}.resize{resize:both}.grid-cols-1{grid-template-columns:repeat(1,minmax(0,1fr))}.grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.items-baseline{align-items:baseline}.items-center{align-items:center}.items-start{align-items:flex-start}.justify-between{justify-content:space-between}.justify-center{justify-content:center}.gap-1{gap:var(--spacing)}.gap-1\.5{gap:calc(var(--spacing) * 1.5)}.gap-2{gap:calc(var(--spacing) * 2)}.gap-3{gap:calc(var(--spacing) * 3)}.gap-4{gap:calc(var(--spacing) * 4)}.gap-5{gap:calc(var(--spacing) * 5)}:where(.space-y-1>:not(:last-child)){--tw-space-y-reverse:0;margin-block-start:calc(var(--spacing) * var(--tw-space-y-reverse));margin-block-end:calc(var(--spacing) * calc(1 - var(--tw-space-y-reverse)))}:where(.space-y-2>:not(:last-child)){--tw-space-y-reverse:0;margin-block-start:calc(calc(var(--spacing) * 2) * var(--tw-space-y-reverse));margin-block-end:calc(calc(var(--spacing) * 2) * calc(1 - var(--tw-space-y-reverse)))}:where(.space-y-3>:not(:last-child)){--tw-space-y-reverse:0;margin-block-start:calc(calc(var(--spacing) * 3) * var(--tw-space-y-reverse));margin-block-end:calc(calc(var(--spacing) * 3) * calc(1 - var(--tw-space-y-reverse)))}:where(.space-y-5>:not(:last-child)){--tw-space-y-reverse:0;margin-block-start:calc(calc(var(--spacing) * 5) * var(--tw-space-y-reverse));margin-block-end:calc(calc(var(--spacing) * 5) * calc(1 - var(--tw-space-y-reverse)))}:where(.divide-y>:not(:last-child)){--tw-divide-y-reverse:0;border-bottom-style:var(--tw-border-style);border-top-style:var(--tw-border-style);border-top-width:calc(1px * var(--tw-divide-y-reverse));border-bottom-width:calc(1px * calc(1 - var(--tw-divide-y-reverse)))}:where(.divide-slate-800>:not(:last-child)){border-color:var(--color-slate-800)}:where(.divide-slate-800\/60>:not(:last-child)){border-color:#1d293d99}@supports (color:color-mix(in lab, red, red)){:where(.divide-slate-800\/60>:not(:last-child)){border-color:color-mix(in oklab, var(--color-slate-800) 60%, transparent)}}.truncate{text-overflow:ellipsis;white-space:nowrap;overflow:hidden}.overflow-auto{overflow:auto}.overflow-hidden{overflow:hidden}.overflow-x-auto{overflow-x:auto}.rounded{border-radius:.25rem}.rounded-2xl{border-radius:var(--radius-2xl)}.rounded-full{border-radius:2147483647px}.rounded-lg{border-radius:var(--radius-lg)}.rounded-sm{border-radius:var(--radius-sm)}.rounded-xl{border-radius:var(--radius-xl)}.border{border-style:var(--tw-border-style);border-width:1px}.border-t{border-top-style:var(--tw-border-style);border-top-width:1px}.border-b{border-bottom-style:var(--tw-border-style);border-bottom-width:1px}.border-amber-500{border-color:var(--color-amber-500)}.border-amber-500\/30{border-color:#f99c004d}@supports (color:color-mix(in lab, red, red)){.border-amber-500\/30{border-color:color-mix(in oklab, var(--color-amber-500) 30%, transparent)}}.border-amber-500\/40{border-color:#f99c0066}@supports (color:color-mix(in lab, red, red)){.border-amber-500\/40{border-color:color-mix(in oklab, var(--color-amber-500) 40%, transparent)}}.border-cyan-500{border-color:var(--color-cyan-500)}.border-cyan-500\/40{border-color:#00b7d766}@supports (color:color-mix(in lab, red, red)){.border-cyan-500\/40{border-color:color-mix(in oklab, var(--color-cyan-500) 40%, transparent)}}.border-cyan-500\/50{border-color:#00b7d780}@supports (color:color-mix(in lab, red, red)){.border-cyan-500\/50{border-color:color-mix(in oklab, var(--color-cyan-500) 50%, transparent)}}.border-emerald-500{border-color:var(--color-emerald-500)}.border-emerald-500\/30{border-color:#00bb7f4d}@supports (color:color-mix(in lab, red, red)){.border-emerald-500\/30{border-color:color-mix(in oklab, var(--color-emerald-500) 30%, transparent)}}.border-emerald-500\/40{border-color:#00bb7f66}@supports (color:color-mix(in lab, red, red)){.border-emerald-500\/40{border-color:color-mix(in oklab, var(--color-emerald-500) 40%, transparent)}}.border-orange-500{border-color:var(--color-orange-500)}.border-orange-500\/40{border-color:#fe6e0066}@supports (color:color-mix(in lab, red, red)){.border-orange-500\/40{border-color:color-mix(in oklab, var(--color-orange-500) 40%, transparent)}}.border-rose-500{border-color:var(--color-rose-500)}.border-rose-500\/30{border-color:#ff23574d}@supports (color:color-mix(in lab, red, red)){.border-rose-500\/30{border-color:color-mix(in oklab, var(--color-rose-500) 30%, transparent)}}.border-rose-500\/40{border-color:#ff235766}@supports (color:color-mix(in lab, red, red)){.border-rose-500\/40{border-color:color-mix(in oklab, var(--color-rose-500) 40%, transparent)}}.border-sky-500{border-color:var(--color-sky-500)}.border-sky-500\/40{border-color:#00a5ef66}@supports (color:color-mix(in lab, red, red)){.border-sky-500\/40{border-color:color-mix(in oklab, var(--color-sky-500) 40%, transparent)}}.border-slate-500{border-color:var(--color-slate-500)}.border-slate-500\/40{border-color:#62748e66}@supports (color:color-mix(in lab, red, red)){.border-slate-500\/40{border-color:color-mix(in oklab, var(--color-slate-500) 40%, transparent)}}.border-slate-700{border-color:var(--color-slate-700)}.border-slate-800{border-color:var(--color-slate-800)}.border-slate-800\/70{border-color:#1d293db3}@supports (color:color-mix(in lab, red, red)){.border-slate-800\/70{border-color:color-mix(in oklab, var(--color-slate-800) 70%, transparent)}}.border-slate-800\/80{border-color:#1d293dcc}@supports (color:color-mix(in lab, red, red)){.border-slate-800\/80{border-color:color-mix(in oklab, var(--color-slate-800) 80%, transparent)}}.border-transparent{border-color:#0000}.bg-amber-500{background-color:var(--color-amber-500)}.bg-amber-500\/10{background-color:#f99c001a}@supports (color:color-mix(in lab, red, red)){.bg-amber-500\/10{background-color:color-mix(in oklab, var(--color-amber-500) 10%, transparent)}}.bg-amber-500\/15{background-color:#f99c0026}@supports (color:color-mix(in lab, red, red)){.bg-amber-500\/15{background-color:color-mix(in oklab, var(--color-amber-500) 15%, transparent)}}.bg-amber-500\/20{background-color:#f99c0033}@supports (color:color-mix(in lab, red, red)){.bg-amber-500\/20{background-color:color-mix(in oklab, var(--color-amber-500) 20%, transparent)}}.bg-cyan-500{background-color:var(--color-cyan-500)}.bg-cyan-500\/15{background-color:#00b7d726}@supports (color:color-mix(in lab, red, red)){.bg-cyan-500\/15{background-color:color-mix(in oklab, var(--color-cyan-500) 15%, transparent)}}.bg-emerald-500{background-color:var(--color-emerald-500)}.bg-emerald-500\/10{background-color:#00bb7f1a}@supports (color:color-mix(in lab, red, red)){.bg-emerald-500\/10{background-color:color-mix(in oklab, var(--color-emerald-500) 10%, transparent)}}.bg-emerald-500\/15{background-color:#00bb7f26}@supports (color:color-mix(in lab, red, red)){.bg-emerald-500\/15{background-color:color-mix(in oklab, var(--color-emerald-500) 15%, transparent)}}.bg-orange-500{background-color:var(--color-orange-500)}.bg-orange-500\/20{background-color:#fe6e0033}@supports (color:color-mix(in lab, red, red)){.bg-orange-500\/20{background-color:color-mix(in oklab, var(--color-orange-500) 20%, transparent)}}.bg-rose-500{background-color:var(--color-rose-500)}.bg-rose-500\/10{background-color:#ff23571a}@supports (color:color-mix(in lab, red, red)){.bg-rose-500\/10{background-color:color-mix(in oklab, var(--color-rose-500) 10%, transparent)}}.bg-rose-500\/15{background-color:#ff235726}@supports (color:color-mix(in lab, red, red)){.bg-rose-500\/15{background-color:color-mix(in oklab, var(--color-rose-500) 15%, transparent)}}.bg-rose-500\/20{background-color:#ff235733}@supports (color:color-mix(in lab, red, red)){.bg-rose-500\/20{background-color:color-mix(in oklab, var(--color-rose-500) 20%, transparent)}}.bg-sky-400{background-color:var(--color-sky-400)}.bg-sky-500{background-color:var(--color-sky-500)}.bg-sky-500\/20{background-color:#00a5ef33}@supports (color:color-mix(in lab, red, red)){.bg-sky-500\/20{background-color:color-mix(in oklab, var(--color-sky-500) 20%, transparent)}}.bg-slate-500{background-color:var(--color-slate-500)}.bg-slate-500\/20{background-color:#62748e33}@supports (color:color-mix(in lab, red, red)){.bg-slate-500\/20{background-color:color-mix(in oklab, var(--color-slate-500) 20%, transparent)}}.bg-slate-800{background-color:var(--color-slate-800)}.bg-slate-900{background-color:var(--color-slate-900)}.bg-slate-900\/60{background-color:#0f172b99}@supports (color:color-mix(in lab, red, red)){.bg-slate-900\/60{background-color:color-mix(in oklab, var(--color-slate-900) 60%, transparent)}}.bg-slate-900\/70{background-color:#0f172bb3}@supports (color:color-mix(in lab, red, red)){.bg-slate-900\/70{background-color:color-mix(in oklab, var(--color-slate-900) 70%, transparent)}}.bg-slate-900\/80{background-color:#0f172bcc}@supports (color:color-mix(in lab, red, red)){.bg-slate-900\/80{background-color:color-mix(in oklab, var(--color-slate-900) 80%, transparent)}}.bg-slate-950{background-color:var(--color-slate-950)}.bg-slate-950\/60{background-color:#02061899}@supports (color:color-mix(in lab, red, red)){.bg-slate-950\/60{background-color:color-mix(in oklab, var(--color-slate-950) 60%, transparent)}}.bg-slate-950\/70{background-color:#020618b3}@supports (color:color-mix(in lab, red, red)){.bg-slate-950\/70{background-color:color-mix(in oklab, var(--color-slate-950) 70%, transparent)}}.bg-violet-400{background-color:var(--color-violet-400)}.bg-gradient-to-br{--tw-gradient-position:to bottom right in oklab;background-image:linear-gradient(var(--tw-gradient-stops))}.from-cyan-400{--tw-gradient-from:var(--color-cyan-400);--tw-gradient-stops:var(--tw-gradient-via-stops,var(--tw-gradient-position), var(--tw-gradient-from) var(--tw-gradient-from-position), var(--tw-gradient-to) var(--tw-gradient-to-position))}.to-emerald-500{--tw-gradient-to:var(--color-emerald-500);--tw-gradient-stops:var(--tw-gradient-via-stops,var(--tw-gradient-position), var(--tw-gradient-from) var(--tw-gradient-from-position), var(--tw-gradient-to) var(--tw-gradient-to-position))}.p-2{padding:calc(var(--spacing) * 2)}.p-2\.5{padding:calc(var(--spacing) * 2.5)}.p-3{padding:calc(var(--spacing) * 3)}.p-3\.5{padding:calc(var(--spacing) * 3.5)}.p-4{padding:calc(var(--spacing) * 4)}.p-5{padding:calc(var(--spacing) * 5)}.p-6{padding:calc(var(--spacing) * 6)}.px-1{padding-inline:var(--spacing)}.px-1\.5{padding-inline:calc(var(--spacing) * 1.5)}.px-2{padding-inline:calc(var(--spacing) * 2)}.px-2\.5{padding-inline:calc(var(--spacing) * 2.5)}.px-3{padding-inline:calc(var(--spacing) * 3)}.px-3\.5{padding-inline:calc(var(--spacing) * 3.5)}.px-4{padding-inline:calc(var(--spacing) * 4)}.py-0{padding-block:0}.py-0\.5{padding-block:calc(var(--spacing) * .5)}.py-1{padding-block:var(--spacing)}.py-1\.5{padding-block:calc(var(--spacing) * 1.5)}.py-2{padding-block:calc(var(--spacing) * 2)}.py-3{padding-block:calc(var(--spacing) * 3)}.py-6{padding-block:calc(var(--spacing) * 6)}.pt-4{padding-top:calc(var(--spacing) * 4)}.pr-3{padding-right:calc(var(--spacing) * 3)}.pb-2{padding-bottom:calc(var(--spacing) * 2)}.pb-5{padding-bottom:calc(var(--spacing) * 5)}.text-center{text-align:center}.text-left{text-align:left}.text-right{text-align:right}.font-mono{font-family:var(--font-mono)}.font-sans{font-family:var(--font-sans)}.text-2xl{font-size:var(--text-2xl);line-height:var(--tw-leading,var(--text-2xl--line-height))}.text-lg{font-size:var(--text-lg);line-height:var(--tw-leading,var(--text-lg--line-height))}.text-sm{font-size:var(--text-sm);line-height:var(--tw-leading,var(--text-sm--line-height))}.text-xs{font-size:var(--text-xs);line-height:var(--tw-leading,var(--text-xs--line-height))}.text-\[10px\]{font-size:10px}.text-\[11px\]{font-size:11px}.leading-relaxed{--tw-leading:var(--leading-relaxed);line-height:var(--leading-relaxed)}.font-bold{--tw-font-weight:var(--font-weight-bold);font-weight:var(--font-weight-bold)}.font-medium{--tw-font-weight:var(--font-weight-medium);font-weight:var(--font-weight-medium)}.font-semibold{--tw-font-weight:var(--font-weight-semibold);font-weight:var(--font-weight-semibold)}.tracking-tight{--tw-tracking:var(--tracking-tight);letter-spacing:var(--tracking-tight)}.tracking-wider{--tw-tracking:var(--tracking-wider);letter-spacing:var(--tracking-wider)}.break-words{overflow-wrap:break-word}.break-all{word-break:break-all}.whitespace-nowrap{white-space:nowrap}.whitespace-pre-wrap{white-space:pre-wrap}.text-amber-200{color:var(--color-amber-200)}.text-amber-300{color:var(--color-amber-300)}.text-amber-400{color:var(--color-amber-400)}.text-cyan-300{color:var(--color-cyan-300)}.text-emerald-300{color:var(--color-emerald-300)}.text-emerald-400{color:var(--color-emerald-400)}.text-orange-300{color:var(--color-orange-300)}.text-rose-300{color:var(--color-rose-300)}.text-rose-400{color:var(--color-rose-400)}.text-sky-300{color:var(--color-sky-300)}.text-sky-400{color:var(--color-sky-400)}.text-slate-100{color:var(--color-slate-100)}.text-slate-200{color:var(--color-slate-200)}.text-slate-300{color:var(--color-slate-300)}.text-slate-400{color:var(--color-slate-400)}.text-slate-500{color:var(--color-slate-500)}.text-white{color:var(--color-white)}.capitalize{text-transform:capitalize}.lowercase{text-transform:lowercase}.uppercase{text-transform:uppercase}.antialiased{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}.placeholder-slate-500::placeholder{color:var(--color-slate-500)}.accent-amber-500{accent-color:var(--color-amber-500)}.accent-cyan-500{accent-color:var(--color-cyan-500)}.accent-rose-500{accent-color:var(--color-rose-500)}.shadow-lg{--tw-shadow:0 10px 15px -3px var(--tw-shadow-color,#0000001a), 0 4px 6px -4px var(--tw-shadow-color,#0000001a);box-shadow:var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow)}.shadow-cyan-500{--tw-shadow-color:oklch(71.5% .143 215.221)}@supports (color:color-mix(in lab, red, red)){.shadow-cyan-500{--tw-shadow-color:color-mix(in oklab, var(--color-cyan-500) var(--tw-shadow-alpha), transparent)}}.shadow-cyan-500\/20{--tw-shadow-color:#00b7d733}@supports (color:color-mix(in lab, red, red)){.shadow-cyan-500\/20{--tw-shadow-color:color-mix(in oklab, color-mix(in oklab, var(--color-cyan-500) 20%, transparent) var(--tw-shadow-alpha), transparent)}}.invert{--tw-invert:invert(100%);filter:var(--tw-blur, ) var(--tw-brightness, ) var(--tw-contrast, ) var(--tw-grayscale, ) var(--tw-hue-rotate, ) var(--tw-invert, ) var(--tw-saturate, ) var(--tw-sepia, ) var(--tw-drop-shadow, )}.transition{transition-property:color,background-color,border-color,outline-color,text-decoration-color,fill,stroke,--tw-gradient-from,--tw-gradient-via,--tw-gradient-to,opacity,box-shadow,transform,translate,scale,rotate,filter,-webkit-backdrop-filter,backdrop-filter,display,content-visibility,overlay,pointer-events;transition-timing-function:var(--tw-ease,var(--default-transition-timing-function));transition-duration:var(--tw-duration,var(--default-transition-duration))}@media (hover:hover){.hover\:bg-cyan-500\/25:hover{background-color:#00b7d740}@supports (color:color-mix(in lab, red, red)){.hover\:bg-cyan-500\/25:hover{background-color:color-mix(in oklab, var(--color-cyan-500) 25%, transparent)}}.hover\:bg-rose-500\/20:hover{background-color:#ff235733}@supports (color:color-mix(in lab, red, red)){.hover\:bg-rose-500\/20:hover{background-color:color-mix(in oklab, var(--color-rose-500) 20%, transparent)}}.hover\:bg-slate-800:hover{background-color:var(--color-slate-800)}.hover\:bg-slate-800\/60:hover{background-color:#1d293d99}@supports (color:color-mix(in lab, red, red)){.hover\:bg-slate-800\/60:hover{background-color:color-mix(in oklab, var(--color-slate-800) 60%, transparent)}}.hover\:text-slate-200:hover{color:var(--color-slate-200)}}.focus\:border-cyan-500:focus{border-color:var(--color-cyan-500)}.focus\:outline-none:focus{--tw-outline-style:none;outline-style:none}@media (min-width:40rem){.sm\:grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.sm\:flex-row{flex-direction:row}.sm\:items-center{align-items:center}.sm\:justify-between{justify-content:space-between}.sm\:px-6{padding-inline:calc(var(--spacing) * 6)}}@media (min-width:48rem){.md\:grid-cols-5{grid-template-columns:repeat(5,minmax(0,1fr))}}@media (min-width:64rem){.lg\:col-span-3{grid-column:span 3/span 3}.lg\:col-span-4{grid-column:span 4/span 4}.lg\:col-span-8{grid-column:span 8/span 8}.lg\:col-span-9{grid-column:span 9/span 9}.lg\:grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.lg\:grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}.lg\:grid-cols-12{grid-template-columns:repeat(12,minmax(0,1fr))}}}:root{color-scheme:light dark}html,body{margin:0;padding:0}.rp-grid-bg{background-image:radial-gradient(circle at 1px 1px,#94a3b824 1px,#0000 0);background-size:22px 22px}.rp-scrollbar::-webkit-scrollbar{width:8px;height:8px}.rp-scrollbar::-webkit-scrollbar-thumb{background:#94a3b859;border-radius:9999px}.rp-scrollbar::-webkit-scrollbar-track{background:0 0}@property --tw-rotate-x{syntax:"*";inherits:false}@property --tw-rotate-y{syntax:"*";inherits:false}@property --tw-rotate-z{syntax:"*";inherits:false}@property --tw-skew-x{syntax:"*";inherits:false}@property --tw-skew-y{syntax:"*";inherits:false}@property --tw-space-y-reverse{syntax:"*";inherits:false;initial-value:0}@property --tw-divide-y-reverse{syntax:"*";inherits:false;initial-value:0}@property --tw-border-style{syntax:"*";inherits:false;initial-value:solid}@property --tw-gradient-position{syntax:"*";inherits:false}@property --tw-gradient-from{syntax:"<color>";inherits:false;initial-value:#0000}@property --tw-gradient-via{syntax:"<color>";inherits:false;initial-value:#0000}@property --tw-gradient-to{syntax:"<color>";inherits:false;initial-value:#0000}@property --tw-gradient-stops{syntax:"*";inherits:false}@property --tw-gradient-via-stops{syntax:"*";inherits:false}@property --tw-gradient-from-position{syntax:"<length-percentage>";inherits:false;initial-value:0%}@property --tw-gradient-via-position{syntax:"<length-percentage>";inherits:false;initial-value:50%}@property --tw-gradient-to-position{syntax:"<length-percentage>";inherits:false;initial-value:100%}@property --tw-leading{syntax:"*";inherits:false}@property --tw-font-weight{syntax:"*";inherits:false}@property --tw-tracking{syntax:"*";inherits:false}@property --tw-shadow{syntax:"*";inherits:false;initial-value:0 0 #0000}@property --tw-shadow-color{syntax:"*";inherits:false}@property --tw-shadow-alpha{syntax:"<percentage>";inherits:false;initial-value:100%}@property --tw-inset-shadow{syntax:"*";inherits:false;initial-value:0 0 #0000}@property --tw-inset-shadow-color{syntax:"*";inherits:false}@property --tw-inset-shadow-alpha{syntax:"<percentage>";inherits:false;initial-value:100%}@property --tw-ring-color{syntax:"*";inherits:false}@property --tw-ring-shadow{syntax:"*";inherits:false;initial-value:0 0 #0000}@property --tw-inset-ring-color{syntax:"*";inherits:false}@property --tw-inset-ring-shadow{syntax:"*";inherits:false;initial-value:0 0 #0000}@property --tw-ring-inset{syntax:"*";inherits:false}@property --tw-ring-offset-width{syntax:"<length>";inherits:false;initial-value:0}@property --tw-ring-offset-color{syntax:"*";inherits:false;initial-value:#fff}@property --tw-ring-offset-shadow{syntax:"*";inherits:false;initial-value:0 0 #0000}@property --tw-blur{syntax:"*";inherits:false}@property --tw-brightness{syntax:"*";inherits:false}@property --tw-contrast{syntax:"*";inherits:false}@property --tw-grayscale{syntax:"*";inherits:false}@property --tw-hue-rotate{syntax:"*";inherits:false}@property --tw-invert{syntax:"*";inherits:false}@property --tw-opacity{syntax:"*";inherits:false}@property --tw-saturate{syntax:"*";inherits:false}@property --tw-sepia{syntax:"*";inherits:false}@property --tw-drop-shadow{syntax:"*";inherits:false}@property --tw-drop-shadow-color{syntax:"*";inherits:false}@property --tw-drop-shadow-alpha{syntax:"<percentage>";inherits:false;initial-value:100%}@property --tw-drop-shadow-size{syntax:"*";inherits:false}</style>
+</head>
+<body class="bg-slate-950 text-slate-100 font-sans antialiased min-h-screen rp-grid-bg">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 py-6">
+    <!-- Header -->
+    <header class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pb-5 border-b border-slate-800/80 mb-5">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-cyan-400 to-emerald-500 flex items-center justify-center shadow-lg shadow-cyan-500/20">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#020617" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/>
+          </svg>
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <h1 class="text-lg font-bold tracking-tight text-white">RepoProbe</h1>
+            <span class="px-2 py-0.5 text-[11px] font-mono rounded-full bg-slate-800 text-slate-300 border border-slate-700">v1.0.0</span>
+          </div>
+          <p class="text-xs text-slate-400">sample-ts-app &middot; Scanned 2026-12-28 07:48:28 UTC &middot; 51 ms</p>
+        </div>
+      </div>
+      <div class="flex items-center gap-2">
+        <button id="btn-dl-json" class="px-3 py-1.5 text-xs font-medium rounded-lg border border-slate-700 bg-slate-900 hover:bg-slate-800 text-slate-200 transition cursor-pointer">Export JSON</button>
+        <button id="btn-theme" class="px-3 py-1.5 text-xs font-medium rounded-lg border border-slate-700 bg-slate-900 hover:bg-slate-800 text-slate-200 transition cursor-pointer">Light</button>
+      </div>
+    </header>
+
+    <!-- Navigation Tabs -->
+    <nav class="flex items-center gap-2 overflow-x-auto pb-2 mb-5 rp-scrollbar" aria-label="Dashboard sections">
+      <button data-tab="overview" class="px-3.5 py-2 text-sm font-medium rounded-lg bg-cyan-500/15 text-cyan-300 border border-cyan-500/40 whitespace-nowrap transition cursor-pointer">Overview</button>
+      <button data-tab="graph" class="px-3.5 py-2 text-sm font-medium rounded-lg text-slate-400 hover:text-slate-200 hover:bg-slate-800/60 border border-transparent whitespace-nowrap transition cursor-pointer">Dependency Graph (2 cycles)</button>
+      <button data-tab="deadcode" class="px-3.5 py-2 text-sm font-medium rounded-lg text-slate-400 hover:text-slate-200 hover:bg-slate-800/60 border border-transparent whitespace-nowrap transition cursor-pointer">Dead Code (7)</button>
+      <button data-tab="bloat" class="px-3.5 py-2 text-sm font-medium rounded-lg text-slate-400 hover:text-slate-200 hover:bg-slate-800/60 border border-transparent whitespace-nowrap transition cursor-pointer">Hotspots &amp; Bloat</button>
+      <button data-tab="security" class="px-3.5 py-2 text-sm font-medium rounded-lg text-slate-400 hover:text-slate-200 hover:bg-slate-800/60 border border-transparent whitespace-nowrap transition cursor-pointer">Security (6)</button>
+      <button data-tab="pack" class="px-3.5 py-2 text-sm font-medium rounded-lg text-slate-400 hover:text-slate-200 hover:bg-slate-800/60 border border-transparent whitespace-nowrap transition cursor-pointer">AI Context Pack</button>
+    </nav>
+
+    <!-- Overview Panel -->
+    <section data-panel="overview">
+      <div id="overview-content"></div>
+    </section>
+
+    <!-- Dependency Graph Panel -->
+    <section data-panel="graph" class="hidden">
+      <div class="rounded-2xl border border-slate-800 bg-slate-900/80 p-4 mb-4">
+        <div class="flex flex-wrap items-center gap-3 mb-3">
+          <input id="g-search" type="text" placeholder="Filter modules..." class="px-3 py-1.5 text-xs rounded-lg bg-slate-950 border border-slate-700 text-slate-200 placeholder-slate-500 focus:outline-none focus:border-cyan-500 w-48" />
+          <select id="g-color" class="px-2.5 py-1.5 text-xs rounded-lg bg-slate-950 border border-slate-700 text-slate-200">
+            <option value="status">Color: Status</option>
+            <option value="language">Color: Language</option>
+            <option value="folder">Color: Folder</option>
+            <option value="risk">Color: Risk</option>
+          </select>
+          <label class="inline-flex items-center gap-1.5 text-xs text-slate-300 cursor-pointer"><input id="g-cycles" type="checkbox" class="accent-rose-500" /> Cycles only</label>
+          <label class="inline-flex items-center gap-1.5 text-xs text-slate-300 cursor-pointer"><input id="g-dead" type="checkbox" class="accent-amber-500" /> Dead only</label>
+          <label class="inline-flex items-center gap-1.5 text-xs text-slate-300 cursor-pointer"><input id="g-labels" type="checkbox" checked class="accent-cyan-500" /> Labels</label>
+          <div class="ml-auto flex items-center gap-2">
+            <button id="g-reset" class="px-2.5 py-1.5 text-xs rounded-lg border border-slate-700 bg-slate-950 hover:bg-slate-800 text-slate-300 cursor-pointer">Fit</button>
+            <button id="g-svg" class="px-2.5 py-1.5 text-xs rounded-lg border border-slate-700 bg-slate-950 hover:bg-slate-800 text-slate-300 cursor-pointer">SVG</button>
+            <button id="g-png" class="px-2.5 py-1.5 text-xs rounded-lg border border-slate-700 bg-slate-950 hover:bg-slate-800 text-slate-300 cursor-pointer">PNG</button>
+          </div>
+        </div>
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+          <div class="lg:col-span-9 rounded-xl border border-slate-800 overflow-hidden bg-slate-950 relative" style="height:520px">
+            <canvas id="dep-canvas" class="block w-full h-full"></canvas>
+          </div>
+          <div class="lg:col-span-3 rounded-xl border border-slate-800 bg-slate-950/70 p-3.5 overflow-auto rp-scrollbar" style="max-height:520px">
+            <h3 class="text-xs font-semibold uppercase tracking-wider text-slate-400 mb-2">Module Inspector</h3>
+            <div id="graph-inspector"><div class="text-xs text-slate-400">Click any node in the graph to inspect coupling, complexity, exports, and dependencies.</div></div>
+          </div>
+        </div>
+        <div class="flex flex-wrap items-center gap-4 mt-3 text-[11px] text-slate-400">
+          <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-rose-500"></span>Circular Cycle</span>
+          <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-amber-500"></span>Unused File</span>
+          <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>Entrypoint</span>
+          <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-sky-400"></span>Module</span>
+          <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-violet-400"></span>Test</span>
+          <span class="ml-auto">Drag background to pan &middot; Scroll to zoom &middot; Drag nodes to reposition</span>
+        </div>
+      </div>
+      <div class="rounded-2xl border border-slate-800 bg-slate-900/70 p-4">
+        <h3 class="text-sm font-semibold mb-2">Circular Dependencies (click to highlight)</h3>
+        <div id="cycles-list" class="space-y-2"></div>
+      </div>
+    </section>
+
+    <!-- Dead Code Panel -->
+    <section data-panel="deadcode" class="hidden">
+      <div class="flex flex-wrap items-center gap-4 mb-4 p-4 rounded-xl border border-slate-800 bg-slate-900/70">
+        <input id="dc-search" type="text" placeholder="Search files, symbols, or dependencies..." class="px-3 py-1.5 text-xs rounded-lg bg-slate-950 border border-slate-700 text-slate-200 placeholder-slate-500 focus:outline-none focus:border-cyan-500 w-72" />
+        <label class="inline-flex items-center gap-2 text-xs text-slate-300">
+          <span>Min confidence: <strong id="dc-conf-val" class="text-cyan-300">50%</strong></span>
+          <input id="dc-conf" type="range" min="0" max="95" step="5" value="50" class="accent-cyan-500" />
+        </label>
+      </div>
+      <div id="deadcode-content"></div>
+    </section>
+
+    <!-- Bloat Panel -->
+    <section data-panel="bloat" class="hidden">
+      <div id="bloat-content"></div>
+    </section>
+
+    <!-- Security Panel -->
+    <section data-panel="security" class="hidden">
+      <div id="security-content"></div>
+    </section>
+
+    <!-- AI Context Pack Panel -->
+    <section data-panel="pack" class="hidden">
+      <div class="rounded-2xl border border-slate-800 bg-slate-900/70 p-5">
+        <div class="flex flex-wrap items-center gap-2 mb-3">
+          <button id="pack-fmt-md" class="px-3 py-1.5 text-xs font-medium rounded-lg border border-cyan-500/40 bg-cyan-500/15 text-cyan-300 cursor-pointer">Markdown</button>
+          <button id="pack-fmt-xml" class="px-3 py-1.5 text-xs font-medium rounded-lg border border-slate-800 text-slate-400 cursor-pointer">XML</button>
+          <span id="pack-meta" class="text-xs text-slate-400 ml-2"></span>
+          <div class="ml-auto flex items-center gap-2">
+            <button id="pack-copy" class="px-3 py-1.5 text-xs font-medium rounded-lg border border-cyan-500/40 bg-cyan-500/15 hover:bg-cyan-500/25 text-cyan-300 cursor-pointer">Copy</button>
+            <button id="pack-dl" class="px-3 py-1.5 text-xs font-medium rounded-lg border border-slate-700 bg-slate-950 hover:bg-slate-800 text-slate-200 cursor-pointer">Download</button>
+          </div>
+        </div>
+        <pre id="pack-preview" class="p-4 rounded-xl bg-slate-950 border border-slate-800 text-xs font-mono text-slate-200 overflow-auto max-h-[600px] rp-scrollbar whitespace-pre-wrap break-words"></pre>
+      </div>
+    </section>
+
+    <footer class="mt-8 pt-4 border-t border-slate-800/70 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500">
+      <span>Generated offline by <strong>RepoProbe</strong> v1.0.0 &middot; Zero data left your machine</span>
+      <span>MIT License</span>
+    </footer>
+  </div>
+
+  <script type="application/json" id="repoprobe-data">{"report":{"schemaVersion":"1.0.0","toolVersion":"1.0.0","generatedAt":"2026-12-28T07:48:28.002Z","rootDir":".","projectName":"sample-ts-app","configSource":null,"stats":{"totalFiles":8,"totalLines":101,"codeLines":75,"commentLines":4,"blankLines":22,"totalBytes":2621,"todoCount":0,"durationMs":51,"cacheHits":0,"cacheMisses":8,"skippedBinary":0,"skippedIgnored":0,"skippedOversized":0,"skippedSensitiveFiles":[]},"languages":[{"language":"typescript","files":8,"codeLines":75,"totalLines":101,"bytes":2621,"percentage":100}],"score":{"overall":66,"grade":"D","categories":[{"name":"architecture","label":"Architecture","score":74,"weight":0.25,"summary":"1 runtime cycle(s), 1 type-only cycle(s)."},{"name":"hygiene","label":"Dead Code Hygiene","score":50,"weight":0.25,"summary":"1 unused file(s), 4 unused export(s), 2 unused dep(s)."},{"name":"performance","label":"Bundle \u0026 Bloat","score":68,"weight":0.2,"summary":"0 oversized file(s), 5 heavy package(s), 0 large asset(s)."},{"name":"complexity","label":"Maintainability","score":100,"weight":0.15,"summary":"0 file(s) exceed complexity 20."},{"name":"security","label":"Security \u0026 Risk","score":43,"weight":0.15,"summary":"6 finding(s) across dependencies and source."}],"recommendations":[{"priority":1,"impact":"high","effort":"low","category":"security","title":"Resolve 2 critical/high security finding(s)","detail":"Rotate any flagged credentials, remove committed secrets, and patch affected dependencies first."},{"priority":2,"impact":"high","effort":"medium","category":"architecture","title":"Break 1 runtime circular dependency","detail":"Start with src/services/auth.ts → src/services/billing.ts → src/services/auth.ts by extracting shared types/helpers into a lower-level module.","command":"repoprobe graph . --cycles-only"},{"priority":3,"impact":"medium","effort":"low","category":"hygiene","title":"Remove 2 unused dependencies","detail":"Candidates include: node-fetch, uuid. Pruning cuts install time, attack surface, and bundle size."},{"priority":4,"impact":"medium","effort":"low","category":"hygiene","title":"Audit \u0026 delete 1 unreachable file(s)","detail":"Top candidate: src/legacy/oldFormatter.ts (92% confidence)."},{"priority":5,"impact":"medium","effort":"medium","category":"performance","title":"Replace heavy dependency \"moment\" (~72 KB gzip)","detail":"Consider switching to dayjs (2 KB) or date-fns (tree-shakable) or native Intl/Temporal."}]},"graph":{"nodes":[{"id":"src/index.ts","label":"index.ts","directory":"src","language":"typescript","bytes":398,"lines":7,"fanIn":0,"fanOut":3,"instability":1,"blastRadius":0,"complexity":1,"hotspotScore":6,"inCycle":false,"isDead":false,"isEntrypoint":true,"isTest":false,"exportsCount":1},{"id":"src/legacy/oldFormatter.ts","label":"oldFormatter.ts","directory":"src","language":"typescript","bytes":310,"lines":6,"fanIn":0,"fanOut":0,"instability":0,"blastRadius":0,"complexity":1,"hotspotScore":2,"inCycle":false,"isDead":true,"isEntrypoint":false,"isTest":false,"exportsCount":2},{"id":"src/models/team.ts","label":"team.ts","directory":"src","language":"typescript","bytes":99,"lines":5,"fanIn":1,"fanOut":1,"instability":0.5,"blastRadius":4,"complexity":1,"hotspotScore":5,"inCycle":true,"isDead":false,"isEntrypoint":false,"isTest":false,"exportsCount":1},{"id":"src/models/user.ts","label":"user.ts","directory":"src","language":"typescript","bytes":112,"lines":6,"fanIn":3,"fanOut":1,"instability":0.25,"blastRadius":4,"complexity":1,"hotspotScore":8,"inCycle":true,"isDead":false,"isEntrypoint":false,"isTest":false,"exportsCount":1},{"id":"src/services/auth.ts","label":"auth.ts","directory":"src","language":"typescript","bytes":260,"lines":11,"fanIn":1,"fanOut":1,"instability":0.5,"blastRadius":2,"complexity":1,"hotspotScore":5,"inCycle":true,"isDead":false,"isEntrypoint":false,"isTest":false,"exportsCount":2},{"id":"src/services/billing.ts","label":"billing.ts","directory":"src","language":"typescript","bytes":804,"lines":24,"fanIn":2,"fanOut":3,"instability":0.6,"blastRadius":2,"complexity":2,"hotspotScore":14,"inCycle":true,"isDead":false,"isEntrypoint":false,"isTest":false,"exportsCount":4},{"id":"src/utils/index.ts","label":"index.ts","directory":"src","language":"typescript","bytes":69,"lines":1,"fanIn":2,"fanOut":1,"instability":0.33,"blastRadius":3,"complexity":1,"hotspotScore":6,"inCycle":false,"isDead":false,"isEntrypoint":false,"isTest":false,"exportsCount":3},{"id":"src/utils/pricing.ts","label":"pricing.ts","directory":"src","language":"typescript","bytes":569,"lines":15,"fanIn":1,"fanOut":0,"instability":0,"blastRadius":4,"complexity":1,"hotspotScore":4,"inCycle":false,"isDead":false,"isEntrypoint":false,"isTest":false,"exportsCount":4}],"edges":[{"from":"src/index.ts","to":"src/services/billing.ts","kind":"static","line":1,"isCircular":false},{"from":"src/index.ts","to":"src/utils/index.ts","kind":"static","line":2,"isCircular":false},{"from":"src/index.ts","to":"src/models/user.ts","kind":"type-only","line":3,"isCircular":false},{"from":"src/models/team.ts","to":"src/models/user.ts","kind":"type-only","line":1,"isCircular":true},{"from":"src/models/user.ts","to":"src/models/team.ts","kind":"type-only","line":1,"isCircular":true},{"from":"src/services/auth.ts","to":"src/services/billing.ts","kind":"static","line":1,"isCircular":true},{"from":"src/services/billing.ts","to":"src/services/auth.ts","kind":"static","line":2,"isCircular":true},{"from":"src/services/billing.ts","to":"src/utils/index.ts","kind":"static","line":3,"isCircular":false},{"from":"src/services/billing.ts","to":"src/models/user.ts","kind":"type-only","line":4,"isCircular":false},{"from":"src/utils/index.ts","to":"src/utils/pricing.ts","kind":"re-export","line":1,"isCircular":false}],"cycles":[{"id":"cycle-2","files":["src/services/auth.ts","src/services/billing.ts","src/services/auth.ts"],"isTypeOnly":false,"severity":"medium","sccSize":2},{"id":"cycle-1","files":["src/models/team.ts","src/models/user.ts","src/models/team.ts"],"isTypeOnly":true,"severity":"low","sccSize":2}],"hubs":[{"file":"src/models/user.ts","fanIn":3,"fanOut":1,"blastRadius":4},{"file":"src/services/billing.ts","fanIn":2,"fanOut":3,"blastRadius":2},{"file":"src/utils/index.ts","fanIn":2,"fanOut":1,"blastRadius":3}],"orphanCount":1},"deadCode":{"entrypoints":["src/index.ts"],"unusedFiles":[{"file":"src/legacy/oldFormatter.ts","language":"typescript","bytes":310,"lines":6,"confidence":92,"reason":"No file imports this module and it is not reachable from any detected entrypoint."}],"unusedExports":[{"file":"src/services/billing.ts","name":"syncExternalLedger","kind":"function","line":26,"isTypeOnly":false,"usedInternally":false,"confidence":84,"reason":"No other module imports this exported symbol."},{"file":"src/utils/pricing.ts","name":"calculateLegacyDiscount","kind":"function","line":18,"isTypeOnly":false,"usedInternally":false,"confidence":84,"reason":"No other module imports this exported symbol."},{"file":"src/services/auth.ts","name":"Session","kind":"interface","line":3,"isTypeOnly":true,"usedInternally":true,"confidence":70,"reason":"Exported type is only used internally; consider making it file-local."},{"file":"src/services/billing.ts","name":"Invoice","kind":"interface","line":6,"isTypeOnly":true,"usedInternally":true,"confidence":70,"reason":"Exported type is only used internally; consider making it file-local."}],"unusedDependencies":[{"name":"node-fetch","manifest":"package.json","ecosystem":"npm","section":"dependencies","version":"^3.3.2","confidence":88,"reason":"Listed in runtime dependencies, but no source file imports it."},{"name":"uuid","manifest":"package.json","ecosystem":"npm","section":"dependencies","version":"^9.0.0","confidence":88,"reason":"Listed in runtime dependencies, but no source file imports it."}]},"bloat":{"hotspots":[{"file":"src/services/billing.ts","language":"typescript","bytes":804,"lines":{"total":29,"code":24,"comment":0,"blank":5},"cyclomaticComplexity":2,"maxNestingDepth":1,"longestFunction":{"name":"createInvoice","line":12,"lines":9},"fanIn":2,"fanOut":3,"hotspotScore":14,"flags":[]},{"file":"src/models/user.ts","language":"typescript","bytes":112,"lines":{"total":8,"code":6,"comment":0,"blank":2},"cyclomaticComplexity":1,"maxNestingDepth":0,"longestFunction":null,"fanIn":3,"fanOut":1,"hotspotScore":8,"flags":[]},{"file":"src/index.ts","language":"typescript","bytes":398,"lines":{"total":10,"code":7,"comment":1,"blank":2},"cyclomaticComplexity":1,"maxNestingDepth":0,"longestFunction":{"name":"runCheckout","line":6,"lines":4},"fanIn":0,"fanOut":3,"hotspotScore":6,"flags":[]},{"file":"src/utils/index.ts","language":"typescript","bytes":69,"lines":{"total":2,"code":1,"comment":0,"blank":1},"cyclomaticComplexity":1,"maxNestingDepth":0,"longestFunction":null,"fanIn":2,"fanOut":1,"hotspotScore":6,"flags":[]},{"file":"src/services/auth.ts","language":"typescript","bytes":260,"lines":{"total":14,"code":11,"comment":0,"blank":3},"cyclomaticComplexity":1,"maxNestingDepth":0,"longestFunction":{"name":"getActiveSession","line":8,"lines":6},"fanIn":1,"fanOut":1,"hotspotScore":5,"flags":[]},{"file":"src/models/team.ts","language":"typescript","bytes":99,"lines":{"total":7,"code":5,"comment":0,"blank":2},"cyclomaticComplexity":1,"maxNestingDepth":0,"longestFunction":null,"fanIn":1,"fanOut":1,"hotspotScore":5,"flags":[]},{"file":"src/utils/pricing.ts","language":"typescript","bytes":569,"lines":{"total":21,"code":15,"comment":1,"blank":5},"cyclomaticComplexity":1,"maxNestingDepth":0,"longestFunction":{"name":"formatCurrency","line":12,"lines":4},"fanIn":1,"fanOut":0,"hotspotScore":4,"flags":[]},{"file":"src/legacy/oldFormatter.ts","language":"typescript","bytes":310,"lines":{"total":10,"code":6,"comment":2,"blank":2},"cyclomaticComplexity":1,"maxNestingDepth":0,"longestFunction":{"name":"evaluateDynamicRule","line":6,"lines":4},"fanIn":0,"fanOut":0,"hotspotScore":2,"flags":[]}],"heavyPackages":[{"name":"moment","version":"^2.29.4","manifest":"package.json","estimatedGzipKb":72,"alternative":"dayjs (2 KB) or date-fns (tree-shakable) or native Intl/Temporal","reason":"Moment.js is in maintenance mode and bundles all locales unless carefully pruned."},{"name":"lodash","version":"^4.17.15","manifest":"package.json","estimatedGzipKb":25,"alternative":"native ES2022+ array/object helpers or lodash-es (tree-shakable)","reason":"Full CommonJS lodash prevents tree-shaking and inflates browser bundles."},{"name":"node-fetch","version":"^3.3.2","manifest":"package.json","estimatedGzipKb":14,"alternative":"native global fetch() built into Node.js 18+","reason":"Redundant on Node.js 20+ where standard fetch is built in."},{"name":"axios","version":"^1.5.0","manifest":"package.json","estimatedGzipKb":13,"alternative":"native fetch() or ky (~3 KB) if interceptors/retries are needed","reason":"Often replaceable with built-in fetch for simple REST calls."},{"name":"uuid","version":"^9.0.0","manifest":"package.json","estimatedGzipKb":4,"alternative":"crypto.randomUUID() built into Node.js \u0026 modern browsers","reason":"UUID v4 generation is native in Web Crypto and Node crypto modules."}],"duplicateGroups":[{"purpose":"HTTP clients","packages":["axios","node-fetch"],"recommendation":"Pick one HTTP client (prefer native fetch where possible)."}],"largeAssets":[],"totalSourceBytes":2621,"totalAssetBytes":588},"security":{"findings":[{"ruleId":"RP008","kind":"advisory","severity":"high","title":"Command injection / prototype pollution in lodash \u003c4.17.21","message":"Declared lodash (^4.17.15) in package.json matches offline advisory hint CVE-2021-23337.","file":"package.json","packageName":"lodash","version":"^4.17.15","advisoryId":"CVE-2021-23337","fixHint":"Upgrade to lodash \u003e=4.17.21 or switch to native ES helpers.","confidence":88},{"ruleId":"RP009","kind":"sink","severity":"high","title":"Dynamic code execution via eval()","message":"Detected potentially unsafe pattern at src/legacy/oldFormatter.ts:8.","file":"src/legacy/oldFormatter.ts","line":8,"fixHint":"Avoid eval(); use JSON.parse(), safe lookup maps, or a sandboxed parser.","confidence":72},{"ruleId":"RP008","kind":"advisory","severity":"medium","title":"XSRF token exposure in axios \u003c1.6.0","message":"Declared axios (^1.5.0) in package.json matches offline advisory hint CVE-2023-45857.","file":"package.json","packageName":"axios","version":"^1.5.0","advisoryId":"CVE-2023-45857","fixHint":"Upgrade to axios \u003e=1.6.0 (or \u003e=1.7.4 for latest security fixes).","confidence":88},{"ruleId":"RP008","kind":"deprecated","severity":"low","title":"Package \"moment\" is in legacy maintenance mode","message":"Declared moment (^2.29.4) in package.json matches offline advisory hint MAINTENANCE-MOMENT.","file":"package.json","packageName":"moment","version":"^2.29.4","advisoryId":"MAINTENANCE-MOMENT","fixHint":"Consider migrating to dayjs, date-fns, or Luxon.","confidence":88},{"ruleId":"RP010","kind":"hygiene","severity":"low","title":"Outdated Node.js engine target (\u003e=16.0.0)","message":"package.json targets an end-of-life Node.js release (\u003c18).","file":"package.json","fixHint":"Update engines.node to \u003e=20.0.0 to stay on supported LTS runtimes.","confidence":85},{"ruleId":"RP010","kind":"hygiene","severity":"low","title":"Missing JavaScript/Node.js lockfile","message":"No package-lock.json, pnpm-lock.yaml, yarn.lock, or bun.lock found for reproducible installs.","file":"package.json","fixHint":"Run npm install / pnpm install / yarn install and commit the generated lockfile.","confidence":90}],"onlineAuditUsed":false,"lockfilesFound":[],"ecosystemsDetected":["npm"]},"issues":[{"ruleId":"RP008","category":"security","severity":"high","title":"Command injection / prototype pollution in lodash \u003c4.17.21","message":"Declared lodash (^4.17.15) in package.json matches offline advisory hint CVE-2021-23337.","file":"package.json","confidence":88,"suggestion":"Upgrade to lodash \u003e=4.17.21 or switch to native ES helpers."},{"ruleId":"RP009","category":"security","severity":"high","title":"Dynamic code execution via eval()","message":"Detected potentially unsafe pattern at src/legacy/oldFormatter.ts:8.","file":"src/legacy/oldFormatter.ts","line":8,"confidence":72,"suggestion":"Avoid eval(); use JSON.parse(), safe lookup maps, or a sandboxed parser."},{"ruleId":"RP001","category":"architecture","severity":"medium","title":"Circular dependency detected","message":"Runtime cycle (2 modules): src/services/auth.ts -\u003e src/services/billing.ts -\u003e src/services/auth.ts","file":"src/services/auth.ts","line":1,"confidence":100,"suggestion":"Extract shared symbols into a leaf module or invert dependency via an interface."},{"ruleId":"RP002","category":"hygiene","severity":"medium","title":"Unused file","message":"src/legacy/oldFormatter.ts appears unreachable (6 LOC, 92% confidence). No file imports this module and it is not reachable from any detected entrypoint.","file":"src/legacy/oldFormatter.ts","line":1,"confidence":92,"suggestion":"Remove the file if obsolete, or add it to `entrypoints` in repoprobe.config.json."},{"ruleId":"RP004","category":"hygiene","severity":"medium","title":"Unused dependency","message":"npm package \"node-fetch\" (^3.3.2) in package.json appears unused (88% confidence).","file":"package.json","line":1,"confidence":88,"suggestion":"Remove \"node-fetch\" from package.json if no longer required."},{"ruleId":"RP004","category":"hygiene","severity":"medium","title":"Unused dependency","message":"npm package \"uuid\" (^9.0.0) in package.json appears unused (88% confidence).","file":"package.json","line":1,"confidence":88,"suggestion":"Remove \"uuid\" from package.json if no longer required."},{"ruleId":"RP007","category":"performance","severity":"medium","title":"Heavy dependency hotspot","message":"\"moment\" adds ~72 KB gzip. Moment.js is in maintenance mode and bundles all locales unless carefully pruned.","file":"package.json","line":1,"suggestion":"Consider replacing with dayjs (2 KB) or date-fns (tree-shakable) or native Intl/Temporal."},{"ruleId":"RP008","category":"security","severity":"medium","title":"XSRF token exposure in axios \u003c1.6.0","message":"Declared axios (^1.5.0) in package.json matches offline advisory hint CVE-2023-45857.","file":"package.json","confidence":88,"suggestion":"Upgrade to axios \u003e=1.6.0 (or \u003e=1.7.4 for latest security fixes)."},{"ruleId":"RP001","category":"architecture","severity":"low","title":"Type-only circular dependency","message":"Type-only cycle (2 modules): src/models/team.ts -\u003e src/models/user.ts -\u003e src/models/team.ts","file":"src/models/team.ts","line":1,"confidence":100,"suggestion":"Extract shared symbols into a leaf module or invert dependency via an interface."},{"ruleId":"RP003","category":"hygiene","severity":"low","title":"Unused export","message":"Export \"syncExternalLedger\" in src/services/billing.ts:26 is unused (84% confidence). No other module imports this exported symbol.","file":"src/services/billing.ts","line":26,"confidence":84,"suggestion":"Delete the unused symbol or document it as part of a public entrypoint."},{"ruleId":"RP003","category":"hygiene","severity":"low","title":"Unused export","message":"Export \"calculateLegacyDiscount\" in src/utils/pricing.ts:18 is unused (84% confidence). No other module imports this exported symbol.","file":"src/utils/pricing.ts","line":18,"confidence":84,"suggestion":"Delete the unused symbol or document it as part of a public entrypoint."},{"ruleId":"RP003","category":"hygiene","severity":"low","title":"Unused export","message":"Export \"Session\" in src/services/auth.ts:3 is unused (70% confidence). Exported type is only used internally; consider making it file-local.","file":"src/services/auth.ts","line":3,"confidence":70,"suggestion":"Remove the `export` keyword to tighten module encapsulation."},{"ruleId":"RP003","category":"hygiene","severity":"low","title":"Unused export","message":"Export \"Invoice\" in src/services/billing.ts:6 is unused (70% confidence). Exported type is only used internally; consider making it file-local.","file":"src/services/billing.ts","line":6,"confidence":70,"suggestion":"Remove the `export` keyword to tighten module encapsulation."},{"ruleId":"RP007","category":"performance","severity":"low","title":"Heavy dependency hotspot","message":"\"lodash\" adds ~25 KB gzip. Full CommonJS lodash prevents tree-shaking and inflates browser bundles.","file":"package.json","line":1,"suggestion":"Consider replacing with native ES2022+ array/object helpers or lodash-es (tree-shakable)."},{"ruleId":"RP007","category":"performance","severity":"low","title":"Heavy dependency hotspot","message":"\"node-fetch\" adds ~14 KB gzip. Redundant on Node.js 20+ where standard fetch is built in.","file":"package.json","line":1,"suggestion":"Consider replacing with native global fetch() built into Node.js 18+."},{"ruleId":"RP007","category":"performance","severity":"low","title":"Heavy dependency hotspot","message":"\"axios\" adds ~13 KB gzip. Often replaceable with built-in fetch for simple REST calls.","file":"package.json","line":1,"suggestion":"Consider replacing with native fetch() or ky (~3 KB) if interceptors/retries are needed."},{"ruleId":"RP007","category":"performance","severity":"low","title":"Heavy dependency hotspot","message":"\"uuid\" adds ~4 KB gzip. UUID v4 generation is native in Web Crypto and Node crypto modules.","file":"package.json","line":1,"suggestion":"Consider replacing with crypto.randomUUID() built into Node.js \u0026 modern browsers."},{"ruleId":"RP007","category":"performance","severity":"low","title":"Overlapping dependencies","message":"Multiple packages for HTTP clients: axios, node-fetch.","suggestion":"Pick one HTTP client (prefer native fetch where possible)."},{"ruleId":"RP008","category":"security","severity":"low","title":"Package \"moment\" is in legacy maintenance mode","message":"Declared moment (^2.29.4) in package.json matches offline advisory hint MAINTENANCE-MOMENT.","file":"package.json","confidence":88,"suggestion":"Consider migrating to dayjs, date-fns, or Luxon."},{"ruleId":"RP010","category":"security","severity":"low","title":"Outdated Node.js engine target (\u003e=16.0.0)","message":"package.json targets an end-of-life Node.js release (\u003c18).","file":"package.json","confidence":85,"suggestion":"Update engines.node to \u003e=20.0.0 to stay on supported LTS runtimes."},{"ruleId":"RP010","category":"security","severity":"low","title":"Missing JavaScript/Node.js lockfile","message":"No package-lock.json, pnpm-lock.yaml, yarn.lock, or bun.lock found for reproducible installs.","file":"package.json","confidence":90,"suggestion":"Run npm install / pnpm install / yarn install and commit the generated lockfile."}],"gate":{"passed":true,"violations":[]}},"packMd":{"content":"# RepoProbe Context Pack: sample-ts-app\n\n\u003e Generated 2026-12-28T07:48:28.002Z • Health Score: **66/100 (D)**\n\n## Overview\n- **Files**: 8 (75 code lines, 2.6 KB)\n- **Languages**: typescript (100%)\n- **Entrypoints**: `src/index.ts`\n- **Circular Dependencies**: 2\n- **Dead Code**: 1 unused files, 4 unused exports, 2 unused deps\n- **Security Findings**: 6\n\n## Key Architectural Risks \u0026 Priorities\n- **[HIGH]** Resolve 2 critical/high security finding(s) — Rotate any flagged credentials, remove committed secrets, and patch affected dependencies first.\n- **[HIGH]** Break 1 runtime circular dependency — Start with src/services/auth.ts → src/services/billing.ts → src/services/auth.ts by extracting shared types/helpers into a lower-level module.\n- **[MEDIUM]** Remove 2 unused dependencies — Candidates include: node-fetch, uuid. Pruning cuts install time, attack surface, and bundle size.\n- **[MEDIUM]** Audit \u0026 delete 1 unreachable file(s) — Top candidate: src/legacy/oldFormatter.ts (92% confidence).\n- **[MEDIUM]** Replace heavy dependency \"moment\" (~72 KB gzip) — Consider switching to dayjs (2 KB) or date-fns (tree-shakable) or native Intl/Temporal.\n\n## Directory Structure\n```text\n└── src/\n    ├── legacy/\n    │   └── oldFormatter.ts (6L)\n    ├── models/\n    │   ├── team.ts (5L)\n    │   └── user.ts (6L, in:3)\n    ├── services/\n    │   ├── auth.ts (11L)\n    │   └── billing.ts (24L)\n    ├── utils/\n    │   ├── index.ts (1L)\n    │   └── pricing.ts (15L)\n    └── index.ts (7L, entry)\n```\n\n## Dependency Architecture\n### Core Hubs (Highest Coupling \u0026 Blast Radius)\n- `src/models/user.ts` (fan-in: 3, fan-out: 1, blast radius: 4)\n- `src/services/billing.ts` (fan-in: 2, fan-out: 3, blast radius: 2)\n- `src/utils/index.ts` (fan-in: 2, fan-out: 1, blast radius: 3)\n\n### Circular Dependencies\n- [runtime] src/services/auth.ts → src/services/billing.ts → src/services/auth.ts\n- [type-only] src/models/team.ts → src/models/user.ts → src/models/team.ts\n\n## Module Interfaces \u0026 Exports\n\n### `src/index.ts` (7L) — *entrypoint*\n- **Imports**: `src/models/user.ts`, `src/services/billing.ts`, `src/utils/index.ts`\n```ts\n// Handle a checkout request for a given user and line items.\nexport function runCheckout(user: User, amounts: number[]): string\n```\n\n### `src/models/user.ts` (6L) — *imported by 3*\n- **Imports**: `src/models/team.ts`\n```ts\nexport interface User { id: string; email: string; team?: Team }\n```\n\n### `src/services/billing.ts` (24L) — *imported by 2*\n- **Imports**: `src/models/user.ts`, `src/services/auth.ts`, `src/utils/index.ts`\n```ts\nexport interface Invoice { id: string; userId: string; total: number }\nexport function createInvoice(user: User, amounts: number[]): Invoice\nexport function getBillingTier(userId: string): string\nexport async function syncExternalLedger(invoice: Invoice): Promise\u003cvoid\u003e\n```\n\n### `src/utils/index.ts` (1L) — *imported by 2*\n- **Imports**: `src/utils/pricing.ts`\n```ts\nexport { applyTax } from './pricing.js'\nexport { formatCurrency } from './pricing.js'\nexport { sumAmounts } from './pricing.js'\n```\n\n### `src/utils/pricing.ts` (15L) — *imported by 1*\n```ts\nexport function sumAmounts(amounts: number[]): number\nexport function applyTax(subtotal: number, rate: number): number\nexport function formatCurrency(amount: number): string\n// Intentionally unused export for RepoProbe demonstration.\nexport function calculateLegacyDiscount(amount: number): number\n```\n\n### `src/services/auth.ts` (11L) — *imported by 1*\n- **Imports**: `src/services/billing.ts`\n```ts\nexport interface Session { token: string; tier: string }\nexport function getActiveSession(userId: string): Session\n```\n\n### `src/models/team.ts` (5L) — *imported by 1*\n- **Imports**: `src/models/user.ts`\n```ts\nexport interface Team { id: string; members: User[] }\n```\n\n### `src/legacy/oldFormatter.ts` (6L)\n```ts\n// Intentionally unreachable legacy module demonstrating dead-file detection.\nexport function formatLegacyDate(input: string): string\nexport function evaluateDynamicRule(expr: string): unknown\n```\n\n---\n*Token budget: ~1,057 / 16,000 est. tokens • 8/8 modules summarized.*","format":"md","estimatedTokens":1077,"maxTokens":16000,"filesIncluded":8,"filesTotal":8,"truncated":false},"packXml":{"content":"\u003c?xml version=\"1.0\" encoding=\"UTF-8\"?\u003e\n\u003crepoprobe_context project=\"sample-ts-app\" score=\"66\" grade=\"D\" generated_at=\"2026-12-28T07:48:28.002Z\"\u003e\n  \u003coverview\u003e\n    \u003cstats files=\"8\" code_lines=\"75\" bytes=\"2621\" cycles=\"2\" unused_files=\"1\" unused_exports=\"4\" unused_deps=\"2\" security_findings=\"6\" sensitive_files_skipped=\"0\" /\u003e\n    \u003clanguages\u003e\u003clanguage name=\"typescript\" percentage=\"100\" files=\"8\" /\u003e\u003c/languages\u003e\n  \u003c/overview\u003e\n  \u003cdirectory_tree\u003e\n└── src/\n    ├── legacy/\n    │   └── oldFormatter.ts (6L)\n    ├── models/\n    │   ├── team.ts (5L)\n    │   └── user.ts (6L, in:3)\n    ├── services/\n    │   ├── auth.ts (11L)\n    │   └── billing.ts (24L)\n    ├── utils/\n    │   ├── index.ts (1L)\n    │   └── pricing.ts (15L)\n    └── index.ts (7L, entry)\n  \u003c/directory_tree\u003e\n  \u003carchitecture\u003e\n    \u003chub file=\"src/models/user.ts\" fan_in=\"3\" fan_out=\"1\" blast_radius=\"4\" /\u003e\n    \u003chub file=\"src/services/billing.ts\" fan_in=\"2\" fan_out=\"3\" blast_radius=\"2\" /\u003e\n    \u003chub file=\"src/utils/index.ts\" fan_in=\"2\" fan_out=\"1\" blast_radius=\"3\" /\u003e\n    \u003ccycle type=\"runtime\"\u003esrc/services/auth.ts -\u0026gt; src/services/billing.ts -\u0026gt; src/services/auth.ts\u003c/cycle\u003e\n    \u003ccycle type=\"type-only\"\u003esrc/models/team.ts -\u0026gt; src/models/user.ts -\u0026gt; src/models/team.ts\u003c/cycle\u003e\n  \u003c/architecture\u003e\n  \u003cmodules\u003e\n    \u003cmodule path=\"src/index.ts\" lang=\"typescript\" lines=\"7\" entrypoint=\"true\" fan_in=\"0\" imports=\"src/models/user.ts,src/services/billing.ts,src/utils/index.ts\"\u003e\n      \u003cexport name=\"runCheckout\" kind=\"function\" line=\"6\"\u003eexport function runCheckout(user: User, amounts: number[]): string\u003c/export\u003e\n    \u003c/module\u003e\n    \u003cmodule path=\"src/models/user.ts\" lang=\"typescript\" lines=\"6\" entrypoint=\"false\" fan_in=\"3\" imports=\"src/models/team.ts\"\u003e\n      \u003cexport name=\"User\" kind=\"interface\" line=\"3\"\u003eexport interface User { id: string; email: string; team?: Team }\u003c/export\u003e\n    \u003c/module\u003e\n    \u003cmodule path=\"src/services/billing.ts\" lang=\"typescript\" lines=\"24\" entrypoint=\"false\" fan_in=\"2\" imports=\"src/models/user.ts,src/services/auth.ts,src/utils/index.ts\"\u003e\n      \u003cexport name=\"Invoice\" kind=\"interface\" line=\"6\"\u003eexport interface Invoice { id: string; userId: string; total: number }\u003c/export\u003e\n      \u003cexport name=\"createInvoice\" kind=\"function\" line=\"12\"\u003eexport function createInvoice(user: User, amounts: number[]): Invoice\u003c/export\u003e\n      \u003cexport name=\"getBillingTier\" kind=\"function\" line=\"22\"\u003eexport function getBillingTier(userId: string): string\u003c/export\u003e\n      \u003cexport name=\"syncExternalLedger\" kind=\"function\" line=\"26\"\u003eexport async function syncExternalLedger(invoice: Invoice): Promise\u0026lt;void\u0026gt;\u003c/export\u003e\n    \u003c/module\u003e\n    \u003cmodule path=\"src/utils/index.ts\" lang=\"typescript\" lines=\"1\" entrypoint=\"false\" fan_in=\"2\" imports=\"src/utils/pricing.ts\"\u003e\n      \u003cexport name=\"applyTax\" kind=\"re-export\" line=\"1\"\u003eexport { applyTax } from \u0026apos;./pricing.js\u0026apos;\u003c/export\u003e\n      \u003cexport name=\"formatCurrency\" kind=\"re-export\" line=\"1\"\u003eexport { formatCurrency } from \u0026apos;./pricing.js\u0026apos;\u003c/export\u003e\n      \u003cexport name=\"sumAmounts\" kind=\"re-export\" line=\"1\"\u003eexport { sumAmounts } from \u0026apos;./pricing.js\u0026apos;\u003c/export\u003e\n    \u003c/module\u003e\n    \u003cmodule path=\"src/utils/pricing.ts\" lang=\"typescript\" lines=\"15\" entrypoint=\"false\" fan_in=\"1\" imports=\"\"\u003e\n      \u003cexport name=\"sumAmounts\" kind=\"function\" line=\"4\"\u003eexport function sumAmounts(amounts: number[]): number\u003c/export\u003e\n      \u003cexport name=\"applyTax\" kind=\"function\" line=\"8\"\u003eexport function applyTax(subtotal: number, rate: number): number\u003c/export\u003e\n      \u003cexport name=\"formatCurrency\" kind=\"function\" line=\"12\"\u003eexport function formatCurrency(amount: number): string\u003c/export\u003e\n      \u003cexport name=\"calculateLegacyDiscount\" kind=\"function\" line=\"18\"\u003eexport function calculateLegacyDiscount(amount: number): number\u003c/export\u003e\n    \u003c/module\u003e\n    \u003cmodule path=\"src/services/auth.ts\" lang=\"typescript\" lines=\"11\" entrypoint=\"false\" fan_in=\"1\" imports=\"src/services/billing.ts\"\u003e\n      \u003cexport name=\"Session\" kind=\"interface\" line=\"3\"\u003eexport interface Session { token: string; tier: string }\u003c/export\u003e\n      \u003cexport name=\"getActiveSession\" kind=\"function\" line=\"8\"\u003eexport function getActiveSession(userId: string): Session\u003c/export\u003e\n    \u003c/module\u003e\n    \u003cmodule path=\"src/models/team.ts\" lang=\"typescript\" lines=\"5\" entrypoint=\"false\" fan_in=\"1\" imports=\"src/models/user.ts\"\u003e\n      \u003cexport name=\"Team\" kind=\"interface\" line=\"3\"\u003eexport interface Team { id: string; members: User[] }\u003c/export\u003e\n    \u003c/module\u003e\n    \u003cmodule path=\"src/legacy/oldFormatter.ts\" lang=\"typescript\" lines=\"6\" entrypoint=\"false\" fan_in=\"0\" imports=\"\"\u003e\n      \u003cexport name=\"formatLegacyDate\" kind=\"function\" line=\"2\"\u003eexport function formatLegacyDate(input: string): string\u003c/export\u003e\n      \u003cexport name=\"evaluateDynamicRule\" kind=\"function\" line=\"6\"\u003eexport function evaluateDynamicRule(expr: string): unknown\u003c/export\u003e\n    \u003c/module\u003e\n  \u003c/modules\u003e\n  \u003cbudget estimated_tokens=\"1266\" max_tokens=\"16000\" files_included=\"8\" files_total=\"8\" truncated=\"false\" /\u003e\n\u003c/repoprobe_context\u003e","format":"xml","estimatedTokens":1295,"maxTokens":16000,"filesIncluded":8,"filesTotal":8,"truncated":false}}</script>
+  <script>(() => {
+  const dataEl = document.getElementById('repoprobe-data');
+  if (!dataEl) return;
+  const DATA = JSON.parse(dataEl.textContent || '{}');
+
+  const esc = (str) =>
+    String(str ?? '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+
+  const fmtBytes = (b) => {
+    if (b < 1024) return b + ' B';
+    const kb = b / 1024;
+    if (kb < 1024) return kb.toFixed(kb >= 100 ? 0 : 1) + ' KB';
+    return (kb / 1024).toFixed(2) + ' MB';
+  };
+
+  const scoreColor = (s) => (s >= 85 ? '#10b981' : s >= 65 ? '#f59e0b' : '#ef4444');
+  const sevClass = (sev) => {
+    if (sev === 'critical') return 'bg-rose-500/20 text-rose-300 border-rose-500/40';
+    if (sev === 'high') return 'bg-orange-500/20 text-orange-300 border-orange-500/40';
+    if (sev === 'medium') return 'bg-amber-500/20 text-amber-300 border-amber-500/40';
+    if (sev === 'low') return 'bg-sky-500/20 text-sky-300 border-sky-500/40';
+    return 'bg-slate-500/20 text-slate-300 border-slate-500/40';
+  };
+  const langColor = {
+    typescript: '#38bdf8',
+    javascript: '#facc15',
+    python: '#34d399',
+    go: '#22d3ee',
+  };
+  const folderPalette = ['#38bdf8', '#a78bfa', '#34d399', '#fbbf24', '#f472b6', '#fb923c', '#2dd4bf', '#818cf8'];
+
+  // Theme toggle
+  const htmlEl = document.documentElement;
+  const themeBtn = document.getElementById('btn-theme');
+  if (themeBtn) {
+    themeBtn.addEventListener('click', () => {
+      htmlEl.classList.toggle('dark');
+      const isDark = htmlEl.classList.contains('dark');
+      themeBtn.textContent = isDark ? 'Light' : 'Dark';
+      if (graphState.initialized) drawGraph();
+    });
+  }
+
+  // Export full JSON report
+  const dlJsonBtn = document.getElementById('btn-dl-json');
+  if (dlJsonBtn) {
+    dlJsonBtn.addEventListener('click', () => {
+      const blob = new Blob([JSON.stringify(DATA.report, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = (DATA.report.projectName || 'repoprobe') + '-report.json';
+      a.click();
+      URL.revokeObjectURL(url);
+    });
+  }
+
+  // Tabs
+  let activeTab = 'overview';
+  const tabBtns = Array.from(document.querySelectorAll('[data-tab]'));
+  const tabPanels = Array.from(document.querySelectorAll('[data-panel]'));
+  function setTab(name) {
+    activeTab = name;
+    for (const btn of tabBtns) {
+      const isActive = btn.getAttribute('data-tab') === name;
+      btn.className = isActive
+        ? 'px-3.5 py-2 text-sm font-medium rounded-lg bg-cyan-500/15 text-cyan-300 border border-cyan-500/40 whitespace-nowrap transition cursor-pointer'
+        : 'px-3.5 py-2 text-sm font-medium rounded-lg text-slate-400 hover:text-slate-200 hover:bg-slate-800/60 border border-transparent whitespace-nowrap transition cursor-pointer';
+    }
+    for (const panel of tabPanels) {
+      panel.classList.toggle('hidden', panel.getAttribute('data-panel') !== name);
+    }
+    if (name === 'graph') {
+      initGraphIfNeeded();
+      requestAnimationFrame(() => {
+        resizeCanvas();
+        drawGraph();
+      });
+    }
+  }
+  tabBtns.forEach((btn) => btn.addEventListener('click', () => setTab(btn.getAttribute('data-tab'))));
+
+  // Overview render
+  const report = DATA.report;
+  const overviewEl = document.getElementById('overview-content');
+  if (overviewEl) {
+    const r = 64;
+    const circ = 2 * Math.PI * r;
+    const offset = circ * (1 - (report.score.overall || 0) / 100);
+    const col = scoreColor(report.score.overall || 0);
+
+    const catCards = report.score.categories.map((c) => {
+      const cc = scoreColor(c.score);
+      return '<div class="rounded-xl border border-slate-800 bg-slate-900/70 p-4">' +
+        '<div class="flex items-center justify-between mb-2">' +
+          '<span class="text-sm font-medium text-slate-200">' + esc(c.label) + '</span>' +
+          '<span class="text-xs text-slate-400">' + Math.round(c.weight * 100) + '% wt</span>' +
+        '</div>' +
+        '<div class="flex items-baseline gap-2 mb-2">' +
+          '<span class="text-2xl font-bold" style="color:' + cc + '">' + c.score + '</span>' +
+          '<span class="text-xs text-slate-400">/100</span>' +
+        '</div>' +
+        '<div class="w-full h-2 rounded-full bg-slate-800 overflow-hidden mb-2">' +
+          '<div class="h-full rounded-full" style="width:' + c.score + '%;background:' + cc + '"></div>' +
+        '</div>' +
+        '<p class="text-xs text-slate-400 leading-relaxed">' + esc(c.summary) + '</p>' +
+      '</div>';
+    }).join('');
+
+    const langBars = report.languages.map((l) => {
+      const lc = langColor[l.language] || '#94a3b8';
+      return '<div style="width:' + Math.max(l.percentage, 2) + '%;background:' + lc + '" title="' + esc(l.language) + ' ' + l.percentage + '%"></div>';
+    }).join('');
+    const langLegend = report.languages.map((l) => {
+      const lc = langColor[l.language] || '#94a3b8';
+      return '<span class="inline-flex items-center gap-1.5 text-xs text-slate-300">' +
+        '<span class="w-2.5 h-2.5 rounded-sm" style="background:' + lc + '"></span>' +
+        '<span class="capitalize font-medium">' + esc(l.language) + '</span>' +
+        '<span class="text-slate-400">' + l.percentage + '% (' + l.files + ' files)</span>' +
+      '</span>';
+    }).join('');
+
+    const recsHtml = (report.score.recommendations || []).length
+      ? report.score.recommendations.map((rec, i) =>
+          '<div class="flex items-start gap-3 p-3.5 rounded-xl border border-slate-800 bg-slate-900/60">' +
+            '<span class="shrink-0 w-6 h-6 rounded-full bg-cyan-500/15 text-cyan-300 text-xs font-bold flex items-center justify-center">' + (i + 1) + '</span>' +
+            '<div class="min-w-0 flex-1">' +
+              '<div class="flex flex-wrap items-center gap-2">' +
+                '<span class="text-sm font-semibold text-slate-100">' + esc(rec.title) + '</span>' +
+                '<span class="px-1.5 py-0.5 text-[10px] uppercase tracking-wider rounded border ' + (rec.impact === 'high' ? 'border-rose-500/40 text-rose-300 bg-rose-500/10' : 'border-amber-500/40 text-amber-300 bg-amber-500/10') + '">' + esc(rec.impact) + ' impact</span>' +
+              '</div>' +
+              '<p class="text-xs text-slate-400 mt-1">' + esc(rec.detail) + '</p>' +
+              (rec.command ? '<code class="inline-block mt-1.5 px-2 py-0.5 rounded bg-slate-950 border border-slate-800 text-[11px] text-cyan-300 font-mono">' + esc(rec.command) + '</code>' : '') +
+            '</div>' +
+          '</div>'
+        ).join('')
+      : '<div class="p-4 rounded-xl border border-emerald-500/30 bg-emerald-500/10 text-emerald-300 text-sm">Repository looks remarkably clean — no major remediation actions needed.</div>';
+
+    overviewEl.innerHTML =
+      '<div class="grid grid-cols-1 lg:grid-cols-12 gap-5 mb-6">' +
+        '<div class="lg:col-span-4 rounded-2xl border border-slate-800 bg-slate-900/80 p-6 flex flex-col items-center justify-center text-center">' +
+          '<svg width="160" height="160" viewBox="0 0 160 160" class="mb-2">' +
+            '<circle cx="80" cy="80" r="' + r + '" fill="none" stroke="rgba(51,65,85,0.55)" stroke-width="14"/>' +
+            '<circle cx="80" cy="80" r="' + r + '" fill="none" stroke="' + col + '" stroke-width="14" stroke-linecap="round" stroke-dasharray="' + circ.toFixed(1) + '" stroke-dashoffset="' + offset.toFixed(1) + '" transform="rotate(-90 80 80)"/>' +
+            '<text x="80" y="76" text-anchor="middle" fill="' + col + '" font-size="38" font-weight="800">' + report.score.overall + '</text>' +
+            '<text x="80" y="102" text-anchor="middle" fill="#94a3b8" font-size="14" font-weight="600">Grade ' + esc(report.score.grade) + '</text>' +
+          '</svg>' +
+          '<div class="text-sm font-medium text-slate-200">Overall Health Score</div>' +
+          '<div class="text-xs text-slate-400 mt-1">' + report.stats.totalFiles + ' files &middot; ' + report.stats.codeLines.toLocaleString() + ' code lines &middot; ' + fmtBytes(report.stats.totalBytes) + '</div>' +
+        '</div>' +
+        '<div class="lg:col-span-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">' + catCards + '</div>' +
+      '</div>' +
+      '<div class="grid grid-cols-2 md:grid-cols-5 gap-3 mb-6">' +
+        kpiCard('Circular Deps', report.graph.cycles.length, report.graph.cycles.length ? 'text-rose-400' : 'text-emerald-400') +
+        kpiCard('Unused Files', report.deadCode.unusedFiles.length, report.deadCode.unusedFiles.length ? 'text-amber-400' : 'text-emerald-400') +
+        kpiCard('Unused Exports', report.deadCode.unusedExports.length, report.deadCode.unusedExports.length ? 'text-sky-400' : 'text-emerald-400') +
+        kpiCard('Unused Deps', report.deadCode.unusedDependencies.length, report.deadCode.unusedDependencies.length ? 'text-amber-400' : 'text-emerald-400') +
+        kpiCard('Security Findings', report.security.findings.length, report.security.findings.length ? 'text-rose-400' : 'text-emerald-400') +
+      '</div>' +
+      '<div class="rounded-2xl border border-slate-800 bg-slate-900/70 p-5 mb-6">' +
+        '<div class="text-sm font-semibold text-slate-200 mb-3">Language Composition</div>' +
+        '<div class="w-full h-3 rounded-full overflow-hidden flex bg-slate-800 mb-3">' + langBars + '</div>' +
+        '<div class="flex flex-wrap gap-4">' + langLegend + '</div>' +
+      '</div>' +
+      '<div class="rounded-2xl border border-slate-800 bg-slate-900/70 p-5">' +
+        '<div class="text-sm font-semibold text-slate-200 mb-3">Top Recommended Actions</div>' +
+        '<div class="space-y-3">' + recsHtml + '</div>' +
+      '</div>';
+  }
+
+  function kpiCard(label, value, colorCls) {
+    return '<div class="rounded-xl border border-slate-800 bg-slate-900/70 px-4 py-3">' +
+      '<div class="text-xs text-slate-400">' + esc(label) + '</div>' +
+      '<div class="text-2xl font-bold mt-1 ' + colorCls + '">' + value + '</div>' +
+    '</div>';
+  }
+
+  // Interactive Force-Directed Dependency Graph (Canvas + SVG Export)
+  const graphState = {
+    initialized: false,
+    nodes: [],
+    edges: [],
+    nodeMap: new Map(),
+    folderColors: new Map(),
+    camX: 0,
+    camY: 0,
+    zoom: 1,
+    hovered: null,
+    selected: null,
+    dragging: null,
+    panning: false,
+    lastMouseX: 0,
+    lastMouseY: 0,
+    cyclesOnly: false,
+    deadOnly: false,
+    showLabels: true,
+    colorBy: 'status',
+    search: '',
+    highlightedCycle: null,
+  };
+
+  const canvas = document.getElementById('dep-canvas');
+  const ctx = canvas ? canvas.getContext('2d') : null;
+
+  function seededRandom(seed) {
+    let s = seed % 2147483647;
+    if (s <= 0) s += 2147483646;
+    return () => {
+      s = (s * 16807) % 2147483647;
+      return (s - 1) / 2147483646;
+    };
+  }
+
+  function initGraphIfNeeded() {
+    if (graphState.initialized || !canvas) return;
+    graphState.initialized = true;
+    const rng = seededRandom(42);
+    const rawNodes = report.graph.nodes || [];
+    const rawEdges = report.graph.edges || [];
+
+    const folders = Array.from(new Set(rawNodes.map((n) => n.directory))).sort();
+    folders.forEach((f, i) => graphState.folderColors.set(f, folderPalette[i % folderPalette.length]));
+
+    const radius = Math.max(120, Math.sqrt(Math.max(1, rawNodes.length)) * 56);
+    graphState.nodes = rawNodes.map((n, i) => {
+      const angle = (i / Math.max(1, rawNodes.length)) * Math.PI * 2;
+      const jitter = (rng() - 0.5) * 40;
+      return {
+        ...n,
+        x: Math.cos(angle) * radius + jitter,
+        y: Math.sin(angle) * radius + jitter,
+        vx: 0,
+        vy: 0,
+        r: Math.max(6, Math.min(20, 6 + n.fanIn * 1.6 + Math.sqrt(n.lines) * 0.12)),
+      };
+    });
+    graphState.nodeMap = new Map(graphState.nodes.map((n) => [n.id, n]));
+    graphState.edges = rawEdges
+      .map((e) => ({ ...e, s: graphState.nodeMap.get(e.from), t: graphState.nodeMap.get(e.to) }))
+      .filter((e) => e.s && e.t);
+
+    // Deterministic force relaxation (fast pre-layout so graph opens settled)
+    const nCount = graphState.nodes.length;
+    const iters = nCount > 250 ? 35 : 90;
+    for (let it = 0; it < iters; it++) {
+      const cool = 1 - it / iters;
+      // Repulsion
+      for (let i = 0; i < nCount; i++) {
+        const a = graphState.nodes[i];
+        for (let j = i + 1; j < nCount; j++) {
+          const b = graphState.nodes[j];
+          const dx = b.x - a.x;
+          const dy = b.y - a.y;
+          const dist2 = dx * dx + dy * dy + 16;
+          const force = (3400 / dist2) * cool;
+          const dist = Math.sqrt(dist2);
+          const fx = (dx / dist) * force;
+          const fy = (dy / dist) * force;
+          a.vx -= fx; a.vy -= fy;
+          b.vx += fx; b.vy += fy;
+        }
+      }
+      // Springs
+      for (const e of graphState.edges) {
+        const dx = e.t.x - e.s.x;
+        const dy = e.t.y - e.s.y;
+        const dist = Math.sqrt(dx * dx + dy * dy) || 1;
+        const targetLen = e.isCircular ? 85 : 120;
+        const pull = (dist - targetLen) * 0.045 * cool;
+        const fx = (dx / dist) * pull;
+        const fy = (dy / dist) * pull;
+        e.s.vx += fx; e.s.vy += fy;
+        e.t.vx -= fx; e.t.vy -= fy;
+      }
+      // Gravity & integrate
+      for (const n of graphState.nodes) {
+        n.vx -= n.x * 0.012 * cool;
+        n.vy -= n.y * 0.012 * cool;
+        n.vx *= 0.82; n.vy *= 0.82;
+        n.x += n.vx; n.y += n.vy;
+      }
+    }
+
+    fitGraph();
+    renderCyclesList();
+    wireGraphEvents();
+  }
+
+  function visibleGraph() {
+    const q = graphState.search.trim().toLowerCase();
+    const cycleFilterSet = graphState.highlightedCycle ? new Set(graphState.highlightedCycle) : null;
+    const nodes = graphState.nodes.filter((n) => {
+      if (graphState.cyclesOnly && !n.inCycle) return false;
+      if (graphState.deadOnly && !n.isDead) return false;
+      if (q && !n.id.toLowerCase().includes(q)) return false;
+      return true;
+    });
+    const ids = new Set(nodes.map((n) => n.id));
+    const edges = graphState.edges.filter((e) => {
+      if (!ids.has(e.from) || !ids.has(e.to)) return false;
+      if (graphState.cyclesOnly && !e.isCircular) return false;
+      return true;
+    });
+    return { nodes, edges, cycleFilterSet };
+  }
+
+  function nodeColor(n) {
+    if (graphState.colorBy === 'language') return langColor[n.language] || '#94a3b8';
+    if (graphState.colorBy === 'folder') return graphState.folderColors.get(n.directory) || '#38bdf8';
+    if (graphState.colorBy === 'risk') {
+      if (n.hotspotScore >= 70) return '#ef4444';
+      if (n.hotspotScore >= 45) return '#f59e0b';
+      return '#10b981';
+    }
+    if (n.inCycle) return '#ef4444';
+    if (n.isDead) return '#f59e0b';
+    if (n.isEntrypoint) return '#10b981';
+    if (n.isTest) return '#a78bfa';
+    return '#38bdf8';
+  }
+
+  function resizeCanvas() {
+    if (!canvas) return;
+    const rect = canvas.parentElement.getBoundingClientRect();
+    const dpr = window.devicePixelRatio || 1;
+    canvas.width = Math.max(300, Math.floor(rect.width * dpr));
+    canvas.height = Math.max(300, Math.floor(rect.height * dpr));
+    canvas.style.width = rect.width + 'px';
+    canvas.style.height = rect.height + 'px';
+  }
+
+  function fitGraph() {
+    if (!canvas || graphState.nodes.length === 0) return;
+    let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
+    for (const n of graphState.nodes) {
+      if (n.x < minX) minX = n.x;
+      if (n.x > maxX) maxX = n.x;
+      if (n.y < minY) minY = n.y;
+      if (n.y > maxY) maxY = n.y;
+    }
+    const w = (canvas.parentElement?.getBoundingClientRect().width || 800) - 80;
+    const h = (canvas.parentElement?.getBoundingClientRect().height || 520) - 80;
+    const gw = Math.max(100, maxX - minX);
+    const gh = Math.max(100, maxY - minY);
+    graphState.zoom = Math.max(0.25, Math.min(2.2, Math.min(w / gw, h / gh)));
+    graphState.camX = -(minX + maxX) / 2;
+    graphState.camY = -(minY + maxY) / 2;
+  }
+
+  function screenToWorld(sx, sy) {
+    const rect = canvas.getBoundingClientRect();
+    return {
+      x: (sx - rect.width / 2) / graphState.zoom - graphState.camX,
+      y: (sy - rect.height / 2) / graphState.zoom - graphState.camY,
+    };
+  }
+
+  function drawArrow(x1, y1, x2, y2, targetR, color, width, dashed) {
+    const dx = x2 - x1;
+    const dy = y2 - y1;
+    const len = Math.sqrt(dx * dx + dy * dy);
+    if (len < targetR + 4) return;
+    const ux = dx / len;
+    const uy = dy / len;
+    const ex = x2 - ux * (targetR + 2);
+    const ey = y2 - uy * (targetR + 2);
+
+    ctx.save();
+    ctx.strokeStyle = color;
+    ctx.fillStyle = color;
+    ctx.lineWidth = width;
+    if (dashed) ctx.setLineDash([5, 4]);
+    ctx.beginPath();
+    ctx.moveTo(x1, y1);
+    ctx.lineTo(ex, ey);
+    ctx.stroke();
+    ctx.setLineDash([]);
+
+    const ah = 6;
+    ctx.beginPath();
+    ctx.moveTo(ex, ey);
+    ctx.lineTo(ex - ux * ah - uy * ah * 0.55, ey - uy * ah + ux * ah * 0.55);
+    ctx.lineTo(ex - ux * ah + uy * ah * 0.55, ey - uy * ah - ux * ah * 0.55);
+    ctx.closePath();
+    ctx.fill();
+    ctx.restore();
+  }
+
+  function drawGraph() {
+    if (!canvas || !ctx) return;
+    const dpr = window.devicePixelRatio || 1;
+    const w = canvas.width / dpr;
+    const h = canvas.height / dpr;
+    const isDark = htmlEl.classList.contains('dark');
+    const { nodes, edges, cycleFilterSet } = visibleGraph();
+
+    ctx.save();
+    ctx.scale(dpr, dpr);
+    ctx.clearRect(0, 0, w, h);
+    ctx.fillStyle = isDark ? '#020617' : '#f8fafc';
+    ctx.fillRect(0, 0, w, h);
+
+    ctx.translate(w / 2, h / 2);
+    ctx.scale(graphState.zoom, graphState.zoom);
+    ctx.translate(graphState.camX, graphState.camY);
+
+    const focus = graphState.hovered || graphState.selected;
+    const neighbors = new Set();
+    if (focus) {
+      neighbors.add(focus.id);
+      for (const e of edges) {
+        if (e.from === focus.id) neighbors.add(e.to);
+        if (e.to === focus.id) neighbors.add(e.from);
+      }
+    }
+
+    // Draw edges
+    for (const e of edges) {
+      const inCycleHighlight = cycleFilterSet && cycleFilterSet.has(e.from) && cycleFilterSet.has(e.to) && e.isCircular;
+      const inFocus = focus && (e.from === focus.id || e.to === focus.id);
+      let alpha = 0.55;
+      if (cycleFilterSet) alpha = inCycleHighlight ? 1 : 0.1;
+      else if (focus) alpha = inFocus ? 1 : 0.1;
+
+      ctx.globalAlpha = alpha;
+      const col = e.isCircular
+        ? '#ef4444'
+        : e.kind === 'type-only'
+          ? '#818cf8'
+          : isDark
+            ? '#475569'
+            : '#94a3b8';
+      drawArrow(e.s.x, e.s.y, e.t.x, e.t.y, e.t.r, col, e.isCircular ? 2.2 : inFocus ? 1.8 : 1.1, e.kind === 'type-only');
+    }
+
+    // Draw nodes
+    for (const n of nodes) {
+      let alpha = 1;
+      if (cycleFilterSet) alpha = cycleFilterSet.has(n.id) ? 1 : 0.18;
+      else if (focus) alpha = neighbors.has(n.id) ? 1 : 0.2;
+
+      ctx.globalAlpha = alpha;
+      const fill = nodeColor(n);
+      ctx.beginPath();
+      ctx.arc(n.x, n.y, n.r, 0, Math.PI * 2);
+      ctx.fillStyle = fill;
+      ctx.fill();
+
+      const isSel = graphState.selected && graphState.selected.id === n.id;
+      const isHov = graphState.hovered && graphState.hovered.id === n.id;
+      if (isSel || isHov || n.inCycle) {
+        ctx.lineWidth = isSel ? 3 : 2;
+        ctx.strokeStyle = isSel ? '#ffffff' : n.inCycle ? '#fca5a5' : '#e2e8f0';
+        ctx.stroke();
+      }
+
+      if (graphState.showLabels && (nodes.length <= 70 || graphState.zoom >= 0.8 || isHov || isSel || n.inCycle)) {
+        ctx.font = '11px ui-monospace, SFMono-Regular, Menlo, monospace';
+        ctx.textAlign = 'center';
+        ctx.fillStyle = isDark ? '#e2e8f0' : '#0f172a';
+        ctx.fillText(n.label, n.x, n.y + n.r + 13);
+      }
+    }
+
+    ctx.restore();
+  }
+
+  function renderInspector(node) {
+    const el = document.getElementById('graph-inspector');
+    if (!el) return;
+    if (!node) {
+      el.innerHTML = '<div class="text-xs text-slate-400">Click any node in the graph to inspect coupling, complexity, exports, and dependencies.</div>';
+      return;
+    }
+    const imports = report.graph.edges.filter((e) => e.from === node.id);
+    const dependents = report.graph.edges.filter((e) => e.to === node.id);
+    const badges = [];
+    if (node.inCycle) badges.push('<span class="px-2 py-0.5 text-[10px] rounded border border-rose-500/40 bg-rose-500/15 text-rose-300">IN CYCLE</span>');
+    if (node.isDead) badges.push('<span class="px-2 py-0.5 text-[10px] rounded border border-amber-500/40 bg-amber-500/15 text-amber-300">UNUSED</span>');
+    if (node.isEntrypoint) badges.push('<span class="px-2 py-0.5 text-[10px] rounded border border-emerald-500/40 bg-emerald-500/15 text-emerald-300">ENTRY</span>');
+
+    el.innerHTML =
+      '<div class="font-mono text-xs font-semibold text-cyan-300 break-all mb-1.5">' + esc(node.id) + '</div>' +
+      (badges.length ? '<div class="flex flex-wrap gap-1 mb-3">' + badges.join('') + '</div>' : '') +
+      '<div class="grid grid-cols-2 gap-2 text-xs mb-3">' +
+        '<div class="p-2 rounded bg-slate-950/70 border border-slate-800"><span class="text-slate-400 block">Lines / Size</span><span class="font-semibold">' + node.lines + 'L / ' + fmtBytes(node.bytes) + '</span></div>' +
+        '<div class="p-2 rounded bg-slate-950/70 border border-slate-800"><span class="text-slate-400 block">Complexity</span><span class="font-semibold">' + node.complexity + ' (risk ' + node.hotspotScore + ')</span></div>' +
+        '<div class="p-2 rounded bg-slate-950/70 border border-slate-800"><span class="text-slate-400 block">Fan-in / Out</span><span class="font-semibold">' + node.fanIn + ' / ' + node.fanOut + '</span></div>' +
+        '<div class="p-2 rounded bg-slate-950/70 border border-slate-800"><span class="text-slate-400 block">Blast Radius</span><span class="font-semibold">' + node.blastRadius + ' files</span></div>' +
+      '</div>' +
+      '<div class="text-[11px] font-semibold text-slate-300 mb-1">Imports (' + imports.length + ')</div>' +
+      '<div class="space-y-1 max-h-28 overflow-auto rp-scrollbar mb-3">' +
+        (imports.length ? imports.map((e) => '<button data-jump="' + esc(e.to) + '" class="block w-full text-left font-mono text-[11px] px-2 py-1 rounded hover:bg-slate-800 ' + (e.isCircular ? 'text-rose-300' : 'text-slate-300') + ' truncate cursor-pointer">' + (e.isCircular ? '⟳ ' : '→ ') + esc(e.to) + '</button>').join('') : '<div class="text-[11px] text-slate-500">None</div>') +
+      '</div>' +
+      '<div class="text-[11px] font-semibold text-slate-300 mb-1">Imported By (' + dependents.length + ')</div>' +
+      '<div class="space-y-1 max-h-28 overflow-auto rp-scrollbar">' +
+        (dependents.length ? dependents.map((e) => '<button data-jump="' + esc(e.from) + '" class="block w-full text-left font-mono text-[11px] px-2 py-1 rounded hover:bg-slate-800 ' + (e.isCircular ? 'text-rose-300' : 'text-slate-300') + ' truncate cursor-pointer">' + (e.isCircular ? '⟳ ' : '← ') + esc(e.from) + '</button>').join('') : '<div class="text-[11px] text-slate-500">None</div>') +
+      '</div>';
+
+    el.querySelectorAll('[data-jump]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const target = graphState.nodeMap.get(btn.getAttribute('data-jump'));
+        if (target) {
+          graphState.selected = target;
+          graphState.camX = -target.x;
+          graphState.camY = -target.y;
+          renderInspector(target);
+          drawGraph();
+        }
+      });
+    });
+  }
+
+  function renderCyclesList() {
+    const el = document.getElementById('cycles-list');
+    if (!el) return;
+    if (!report.graph.cycles.length) {
+      el.innerHTML = '<span class="text-xs text-emerald-400">✓ Zero circular dependencies detected.</span>';
+      return;
+    }
+    el.innerHTML = report.graph.cycles.map((c, idx) =>
+      '<button data-cycle-idx="' + idx + '" class="text-left w-full px-3 py-2 rounded-lg border border-rose-500/30 bg-rose-500/10 hover:bg-rose-500/20 text-xs transition cursor-pointer">' +
+        '<span class="font-semibold text-rose-300 mr-2">' + (c.isTypeOnly ? '[type-only]' : '[runtime]') + '</span>' +
+        '<span class="font-mono text-slate-200">' + esc(c.files.join(' → ')) + '</span>' +
+      '</button>'
+    ).join('');
+    el.querySelectorAll('[data-cycle-idx]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const idx = Number(btn.getAttribute('data-cycle-idx'));
+        const cycle = report.graph.cycles[idx];
+        if (graphState.highlightedCycle && graphState.highlightedCycle === cycle.files) {
+          graphState.highlightedCycle = null;
+        } else {
+          graphState.highlightedCycle = cycle.files;
+        }
+        drawGraph();
+      });
+    });
+  }
+
+  function findNodeAt(sx, sy) {
+    const pt = screenToWorld(sx, sy);
+    for (let i = graphState.nodes.length - 1; i >= 0; i--) {
+      const n = graphState.nodes[i];
+      if (graphState.cyclesOnly && !n.inCycle) continue;
+      if (graphState.deadOnly && !n.isDead) continue;
+      const dx = pt.x - n.x;
+      const dy = pt.y - n.y;
+      if (dx * dx + dy * dy <= (n.r + 5) * (n.r + 5)) return n;
+    }
+    return null;
+  }
+
+  function exportGraphSvg() {
+    const { nodes, edges } = visibleGraph();
+    if (!nodes.length) return;
+    let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
+    for (const n of nodes) {
+      minX = Math.min(minX, n.x - 60); maxX = Math.max(maxX, n.x + 60);
+      minY = Math.min(minY, n.y - 40); maxY = Math.max(maxY, n.y + 40);
+    }
+    const vb = [minX, minY, Math.max(200, maxX - minX), Math.max(200, maxY - minY)].map((v) => v.toFixed(1)).join(' ');
+    const lines = [
+      '<svg xmlns="http://www.w3.org/2000/svg" viewBox="' + vb + '" style="background:#020617;font-family:monospace">',
+      '<defs><marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#64748b"/></marker>',
+      '<marker id="arrc" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#ef4444"/></marker></defs>',
+    ];
+    for (const e of edges) {
+      lines.push('<line x1="' + e.s.x.toFixed(1) + '" y1="' + e.s.y.toFixed(1) + '" x2="' + e.t.x.toFixed(1) + '" y2="' + e.t.y.toFixed(1) + '" stroke="' + (e.isCircular ? '#ef4444' : '#475569') + '" stroke-width="' + (e.isCircular ? 2 : 1) + '" marker-end="url(#' + (e.isCircular ? 'arrc' : 'arr') + ')"/>');
+    }
+    for (const n of nodes) {
+      lines.push('<circle cx="' + n.x.toFixed(1) + '" cy="' + n.y.toFixed(1) + '" r="' + n.r.toFixed(1) + '" fill="' + nodeColor(n) + '"/>');
+      lines.push('<text x="' + n.x.toFixed(1) + '" y="' + (n.y + n.r + 12).toFixed(1) + '" text-anchor="middle" font-size="10" fill="#e2e8f0">' + esc(n.label) + '</text>');
+    }
+    lines.push('</svg>');
+    const blob = new Blob([lines.join('\n')], { type: 'image/svg+xml' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = (report.projectName || 'repoprobe') + '-graph.svg';
+    a.click();
+    URL.revokeObjectURL(url);
+  }
+
+  function wireGraphEvents() {
+    if (!canvas) return;
+    canvas.addEventListener('mousedown', (ev) => {
+      const rect = canvas.getBoundingClientRect();
+      const sx = ev.clientX - rect.left;
+      const sy = ev.clientY - rect.top;
+      const hit = findNodeAt(sx, sy);
+      graphState.lastMouseX = sx;
+      graphState.lastMouseY = sy;
+      if (hit) {
+        graphState.dragging = hit;
+        graphState.selected = hit;
+        renderInspector(hit);
+        drawGraph();
+      } else {
+        graphState.panning = true;
+      }
+    });
+    window.addEventListener('mousemove', (ev) => {
+      if (activeTab !== 'graph') return;
+      const rect = canvas.getBoundingClientRect();
+      const sx = ev.clientX - rect.left;
+      const sy = ev.clientY - rect.top;
+      if (graphState.dragging) {
+        const pt = screenToWorld(sx, sy);
+        graphState.dragging.x = pt.x;
+        graphState.dragging.y = pt.y;
+        drawGraph();
+        return;
+      }
+      if (graphState.panning) {
+        graphState.camX += (sx - graphState.lastMouseX) / graphState.zoom;
+        graphState.camY += (sy - graphState.lastMouseY) / graphState.zoom;
+        graphState.lastMouseX = sx;
+        graphState.lastMouseY = sy;
+        drawGraph();
+        return;
+      }
+      const hit = findNodeAt(sx, sy);
+      if (hit !== graphState.hovered) {
+        graphState.hovered = hit;
+        canvas.style.cursor = hit ? 'pointer' : 'grab';
+        drawGraph();
+      }
+    });
+    window.addEventListener('mouseup', () => {
+      graphState.dragging = null;
+      graphState.panning = false;
+    });
+    canvas.addEventListener('wheel', (ev) => {
+      ev.preventDefault();
+      const factor = ev.deltaY < 0 ? 1.12 : 0.89;
+      graphState.zoom = Math.max(0.18, Math.min(4, graphState.zoom * factor));
+      drawGraph();
+    }, { passive: false });
+    window.addEventListener('resize', () => {
+      if (activeTab === 'graph') {
+        resizeCanvas();
+        drawGraph();
+      }
+    });
+
+    const bind = (id, fn) => { const el = document.getElementById(id); if (el) el.addEventListener(el.tagName === 'INPUT' && el.type === 'text' ? 'input' : 'change', fn); };
+    bind('g-search', (e) => { graphState.search = e.target.value; drawGraph(); });
+    bind('g-cycles', (e) => { graphState.cyclesOnly = e.target.checked; graphState.highlightedCycle = null; drawGraph(); });
+    bind('g-dead', (e) => { graphState.deadOnly = e.target.checked; drawGraph(); });
+    bind('g-labels', (e) => { graphState.showLabels = e.target.checked; drawGraph(); });
+    bind('g-color', (e) => { graphState.colorBy = e.target.value; drawGraph(); });
+
+    const btnReset = document.getElementById('g-reset');
+    if (btnReset) btnReset.addEventListener('click', () => { graphState.highlightedCycle = null; fitGraph(); drawGraph(); });
+    const btnSvg = document.getElementById('g-svg');
+    if (btnSvg) btnSvg.addEventListener('click', exportGraphSvg);
+    const btnPng = document.getElementById('g-png');
+    if (btnPng) btnPng.addEventListener('click', () => {
+      const a = document.createElement('a');
+      a.href = canvas.toDataURL('image/png');
+      a.download = (report.projectName || 'repoprobe') + '-graph.png';
+      a.click();
+    });
+  }
+
+  // Dead Code Tab
+  function renderDeadCode() {
+    const q = (document.getElementById('dc-search')?.value || '').toLowerCase();
+    const minConf = Number(document.getElementById('dc-conf')?.value || 50);
+    const confLabel = document.getElementById('dc-conf-val');
+    if (confLabel) confLabel.textContent = minConf + '%';
+
+    const files = report.deadCode.unusedFiles.filter((f) => f.confidence >= minConf && f.file.toLowerCase().includes(q));
+    const exportsList = report.deadCode.unusedExports.filter((e) => e.confidence >= minConf && (e.file + ':' + e.name).toLowerCase().includes(q));
+    const deps = report.deadCode.unusedDependencies.filter((d) => d.confidence >= minConf && d.name.toLowerCase().includes(q));
+
+    const el = document.getElementById('deadcode-content');
+    if (!el) return;
+    el.innerHTML =
+      '<div class="grid grid-cols-1 lg:grid-cols-2 gap-5 mb-5">' +
+        '<div class="rounded-2xl border border-slate-800 bg-slate-900/70 p-4">' +
+          '<h3 class="text-sm font-semibold mb-3">Unused Files (' + files.length + ')</h3>' +
+          (files.length ? '<div class="space-y-2 max-h-72 overflow-auto rp-scrollbar">' + files.map((f) =>
+            '<div class="p-2.5 rounded-lg bg-slate-950/60 border border-slate-800 flex items-center justify-between gap-3">' +
+              '<div class="min-w-0"><div class="font-mono text-xs text-amber-300 truncate">' + esc(f.file) + '</div><div class="text-[11px] text-slate-400">' + esc(f.reason) + '</div></div>' +
+              '<div class="shrink-0 text-right"><div class="text-xs font-semibold text-slate-200">' + f.confidence + '%</div><div class="text-[10px] text-slate-400">' + f.lines + 'L</div></div>' +
+            '</div>'
+          ).join('') + '</div>' : '<p class="text-xs text-emerald-400">✓ No unused files matching filters.</p>') +
+        '</div>' +
+        '<div class="rounded-2xl border border-slate-800 bg-slate-900/70 p-4">' +
+          '<h3 class="text-sm font-semibold mb-3">Unused Dependencies (' + deps.length + ')</h3>' +
+          (deps.length ? '<div class="space-y-2 max-h-72 overflow-auto rp-scrollbar">' + deps.map((d) =>
+            '<div class="p-2.5 rounded-lg bg-slate-950/60 border border-slate-800 flex items-center justify-between gap-3">' +
+              '<div class="min-w-0"><div class="font-mono text-xs text-amber-300">' + esc(d.name) + ' <span class="text-slate-500">' + esc(d.version) + '</span></div><div class="text-[11px] text-slate-400">' + esc(d.ecosystem + ' · ' + d.section + ' · ' + d.manifest) + '</div></div>' +
+              '<div class="shrink-0 text-xs font-semibold text-slate-200">' + d.confidence + '%</div>' +
+            '</div>'
+          ).join('') + '</div>' : '<p class="text-xs text-emerald-400">✓ No unused dependencies matching filters.</p>') +
+        '</div>' +
+      '</div>' +
+      '<div class="rounded-2xl border border-slate-800 bg-slate-900/70 p-4">' +
+        '<h3 class="text-sm font-semibold mb-3">Unused Exports (' + exportsList.length + ')</h3>' +
+        (exportsList.length ? '<div class="overflow-x-auto"><table class="w-full text-xs text-left"><thead class="text-slate-400 border-b border-slate-800"><tr><th class="py-2 pr-3">Symbol</th><th class="py-2 pr-3">File</th><th class="py-2 pr-3">Kind</th><th class="py-2 pr-3">Confidence</th><th class="py-2">Note</th></tr></thead><tbody class="divide-y divide-slate-800/60">' +
+          exportsList.slice(0, 120).map((e) =>
+            '<tr><td class="py-2 pr-3 font-mono text-cyan-300 font-semibold">' + esc(e.name) + '</td>' +
+            '<td class="py-2 pr-3 font-mono text-slate-300">' + esc(e.file + ':' + e.line) + '</td>' +
+            '<td class="py-2 pr-3 text-slate-400">' + esc(e.kind) + '</td>' +
+            '<td class="py-2 pr-3 font-semibold">' + e.confidence + '%</td>' +
+            '<td class="py-2 text-slate-400">' + esc(e.usedInternally ? 'Used internally — drop export' : e.reason) + '</td></tr>'
+          ).join('') + '</tbody></table></div>' : '<p class="text-xs text-emerald-400">✓ No unused exports matching filters.</p>') +
+      '</div>';
+  }
+  const dcSearch = document.getElementById('dc-search');
+  const dcConf = document.getElementById('dc-conf');
+  if (dcSearch) dcSearch.addEventListener('input', renderDeadCode);
+  if (dcConf) dcConf.addEventListener('input', renderDeadCode);
+  renderDeadCode();
+
+  // Hotspots & Bloat Tab
+  const bloatEl = document.getElementById('bloat-content');
+  if (bloatEl) {
+    const spots = report.bloat.hotspots.slice(0, 20);
+    const heavyHtml = report.bloat.heavyPackages.length
+      ? report.bloat.heavyPackages.map((p) =>
+          '<div class="p-3 rounded-xl border border-amber-500/30 bg-amber-500/10">' +
+            '<div class="flex items-center justify-between"><span class="font-mono text-sm font-semibold text-amber-300">' + esc(p.name) + '</span><span class="text-xs text-amber-200 font-semibold">~' + p.estimatedGzipKb + ' KB gzip</span></div>' +
+            '<p class="text-xs text-slate-300 mt-1">' + esc(p.reason) + '</p>' +
+            '<p class="text-xs text-emerald-300 mt-1">Swap: ' + esc(p.alternative) + '</p>' +
+          '</div>'
+        ).join('')
+      : '<p class="text-xs text-emerald-400">✓ No known heavy dependencies detected.</p>';
+    const dupHtml = report.bloat.duplicateGroups.length
+      ? report.bloat.duplicateGroups.map((g) =>
+          '<div class="p-3 rounded-xl border border-slate-800 bg-slate-950/60"><div class="text-xs font-semibold text-slate-200">' + esc(g.purpose) + ': <span class="text-amber-300 font-mono">' + esc(g.packages.join(', ')) + '</span></div><div class="text-xs text-slate-400 mt-1">' + esc(g.recommendation) + '</div></div>'
+        ).join('')
+      : '<p class="text-xs text-emerald-400">✓ No overlapping package groups detected.</p>';
+    const assetHtml = report.bloat.largeAssets.length
+      ? report.bloat.largeAssets.map((a) =>
+          '<div class="p-2.5 rounded-lg border border-slate-800 bg-slate-950/60 flex justify-between text-xs"><span class="font-mono text-slate-200">' + esc(a.file) + '</span><span class="text-amber-300 font-semibold">' + fmtBytes(a.bytes) + '</span></div>'
+        ).join('')
+      : '<p class="text-xs text-emerald-400">✓ No oversized static assets found.</p>';
+
+    bloatEl.innerHTML =
+      '<div class="rounded-2xl border border-slate-800 bg-slate-900/70 p-5 mb-5">' +
+        '<h3 class="text-sm font-semibold mb-3">File Complexity & Size Hotspots</h3>' +
+        '<div class="overflow-x-auto"><table class="w-full text-xs text-left"><thead class="text-slate-400 border-b border-slate-800"><tr><th class="py-2 pr-3">File</th><th class="py-2 pr-3">LOC</th><th class="py-2 pr-3">Size</th><th class="py-2 pr-3">CC</th><th class="py-2 pr-3">Nesting</th><th class="py-2 pr-3">In/Out</th><th class="py-2">Score</th></tr></thead><tbody class="divide-y divide-slate-800/60">' +
+          spots.map((h) => {
+            const col = h.hotspotScore >= 70 ? 'text-rose-400' : h.hotspotScore >= 45 ? 'text-amber-400' : 'text-emerald-400';
+            return '<tr><td class="py-2 pr-3 font-mono text-slate-200">' + esc(h.file) + '</td><td class="py-2 pr-3">' + h.lines.code + '</td><td class="py-2 pr-3">' + fmtBytes(h.bytes) + '</td><td class="py-2 pr-3">' + h.cyclomaticComplexity + '</td><td class="py-2 pr-3">' + h.maxNestingDepth + '</td><td class="py-2 pr-3">' + h.fanIn + '/' + h.fanOut + '</td><td class="py-2 font-bold ' + col + '">' + h.hotspotScore + '</td></tr>';
+          }).join('') +
+        '</tbody></table></div>' +
+      '</div>' +
+      '<div class="grid grid-cols-1 lg:grid-cols-2 gap-5">' +
+        '<div class="rounded-2xl border border-slate-800 bg-slate-900/70 p-5"><h3 class="text-sm font-semibold mb-3">Heavy Package Alerts</h3><div class="space-y-3">' + heavyHtml + '</div></div>' +
+        '<div class="space-y-5">' +
+          '<div class="rounded-2xl border border-slate-800 bg-slate-900/70 p-5"><h3 class="text-sm font-semibold mb-3">Overlapping Packages</h3><div class="space-y-2">' + dupHtml + '</div></div>' +
+          '<div class="rounded-2xl border border-slate-800 bg-slate-900/70 p-5"><h3 class="text-sm font-semibold mb-3">Large Static Assets</h3><div class="space-y-2">' + assetHtml + '</div></div>' +
+        '</div>' +
+      '</div>';
+  }
+
+  // Security Tab
+  let secFilter = 'all';
+  function renderSecurity() {
+    const el = document.getElementById('security-content');
+    if (!el) return;
+    const items = report.security.findings.filter((f) => secFilter === 'all' || f.severity === secFilter);
+    const counts = { critical: 0, high: 0, medium: 0, low: 0 };
+    report.security.findings.forEach((f) => { if (counts[f.severity] !== undefined) counts[f.severity]++; });
+
+    el.innerHTML =
+      '<div class="flex flex-wrap items-center gap-2 mb-4">' +
+        ['all', 'critical', 'high', 'medium', 'low'].map((k) => {
+          const active = secFilter === k;
+          const cnt = k === 'all' ? report.security.findings.length : counts[k];
+          return '<button data-sev="' + k + '" class="px-3 py-1.5 rounded-lg text-xs font-medium border cursor-pointer transition ' +
+            (active ? 'border-cyan-500/50 bg-cyan-500/15 text-cyan-300' : 'border-slate-800 bg-slate-900 text-slate-400 hover:text-slate-200') +
+            '">' + k.toUpperCase() + ' (' + cnt + ')</button>';
+        }).join('') +
+        '<span class="ml-auto text-xs text-slate-400">Lockfiles: ' + esc(report.security.lockfilesFound.join(', ') || 'none detected') + '</span>' +
+      '</div>' +
+      (items.length ? '<div class="space-y-3">' + items.map((f) =>
+        '<div class="rounded-xl border border-slate-800 bg-slate-900/70 p-4">' +
+          '<div class="flex flex-wrap items-center gap-2 mb-1">' +
+            '<span class="px-2 py-0.5 text-[10px] font-bold uppercase rounded border ' + sevClass(f.severity) + '">' + esc(f.severity) + '</span>' +
+            '<span class="text-sm font-semibold text-slate-100">' + esc(f.title) + '</span>' +
+            (f.advisoryId ? '<span class="font-mono text-[11px] text-slate-400">' + esc(f.advisoryId) + '</span>' : '') +
+          '</div>' +
+          '<p class="text-xs text-slate-300">' + esc(f.message) + '</p>' +
+          (f.fixHint ? '<p class="text-xs text-emerald-300 mt-1.5">Fix: ' + esc(f.fixHint) + '</p>' : '') +
+        '</div>'
+      ).join('') + '</div>' : '<div class="rounded-xl border border-emerald-500/30 bg-emerald-500/10 p-4 text-sm text-emerald-300">✓ No findings matching this filter.</div>');
+
+    el.querySelectorAll('[data-sev]').forEach((btn) => btn.addEventListener('click', () => {
+      secFilter = btn.getAttribute('data-sev');
+      renderSecurity();
+    }));
+  }
+  renderSecurity();
+
+  // AI Context Pack Tab
+  let packFmt = 'md';
+  const packPre = document.getElementById('pack-preview');
+  const packMeta = document.getElementById('pack-meta');
+  const btnPackMd = document.getElementById('pack-fmt-md');
+  const btnPackXml = document.getElementById('pack-fmt-xml');
+  const btnPackCopy = document.getElementById('pack-copy');
+  const btnPackDl = document.getElementById('pack-dl');
+
+  function updatePackView() {
+    const p = packFmt === 'md' ? DATA.packMd : DATA.packXml;
+    if (packPre) packPre.textContent = p.content;
+    if (packMeta) packMeta.textContent = '~' + p.estimatedTokens.toLocaleString() + ' est. tokens · ' + p.filesIncluded + '/' + p.filesTotal + ' modules';
+    if (btnPackMd) btnPackMd.className = 'px-3 py-1.5 text-xs font-medium rounded-lg border cursor-pointer ' + (packFmt === 'md' ? 'border-cyan-500/40 bg-cyan-500/15 text-cyan-300' : 'border-slate-800 text-slate-400');
+    if (btnPackXml) btnPackXml.className = 'px-3 py-1.5 text-xs font-medium rounded-lg border cursor-pointer ' + (packFmt === 'xml' ? 'border-cyan-500/40 bg-cyan-500/15 text-cyan-300' : 'border-slate-800 text-slate-400');
+  }
+  if (btnPackMd) btnPackMd.addEventListener('click', () => { packFmt = 'md'; updatePackView(); });
+  if (btnPackXml) btnPackXml.addEventListener('click', () => { packFmt = 'xml'; updatePackView(); });
+  if (btnPackCopy) btnPackCopy.addEventListener('click', async () => {
+    const p = packFmt === 'md' ? DATA.packMd : DATA.packXml;
+    try {
+      await navigator.clipboard.writeText(p.content);
+      const old = btnPackCopy.textContent;
+      btnPackCopy.textContent = 'Copied!';
+      setTimeout(() => { btnPackCopy.textContent = old; }, 1400);
+    } catch { /* fallback omitted */ }
+  });
+  if (btnPackDl) btnPackDl.addEventListener('click', () => {
+    const p = packFmt === 'md' ? DATA.packMd : DATA.packXml;
+    const blob = new Blob([p.content], { type: packFmt === 'md' ? 'text/markdown' : 'application/xml' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = (report.projectName || 'repoprobe') + '-pack.' + packFmt;
+    a.click();
+    URL.revokeObjectURL(url);
+  });
+  updatePackView();
+})();</script>
+</body>
+</html>

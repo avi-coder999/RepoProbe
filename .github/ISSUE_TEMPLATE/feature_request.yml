@@ -1,0 +1,37 @@
+name: Feature Request
+description: Propose a new analyzer, reporter, CLI flag, or dashboard improvement
+title: '[Feature]: '
+labels: ['enhancement']
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem or use case
+      description: What workflow or pain point would this improve?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed solution
+      description: Describe the CLI flag, config field, analyzer rule, or UI feature you'd like to see.
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - Language analyzer (JS/TS, Python, Go, or new language)
+        - Dependency graph / cycle detection
+        - Dead code detection
+        - Bloat & security analysis
+        - AI Context Packer (`--pack`)
+        - HTML Dashboard / Terminal UI / SARIF
+        - CI/CD & Configuration
+  - type: checkboxes
+    id: contribute
+    attributes:
+      label: Willingness to contribute
+      options:
+        - label: I would be interested in submitting a PR for this feature.

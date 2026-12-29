@@ -1,0 +1,81 @@
+{
+  "name": "repoprobe",
+  "version": "1.0.0",
+  "description": "Ultra-fast, zero-config CLI and interactive HTML dashboard for codebase health: dead code, circular dependencies, bloat hotspots, security risks, and AI-ready context packing.",
+  "keywords": [
+    "cli",
+    "static-analysis",
+    "code-health",
+    "dead-code",
+    "circular-dependencies",
+    "dependency-graph",
+    "sarif",
+    "llm-context",
+    "ai-context",
+    "typescript",
+    "python",
+    "golang"
+  ],
+  "homepage": "https://github.com/YOUR_USERNAME/repoprobe#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/YOUR_USERNAME/repoprobe.git"
+  },
+  "bugs": {
+    "url": "https://github.com/YOUR_USERNAME/repoprobe/issues"
+  },
+  "license": "MIT",
+  "author": "RepoProbe Contributors",
+  "type": "module",
+  "bin": {
+    "repoprobe": "./dist/cli.js"
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "clean": "node -e \"for (const d of ['dist','coverage','.repoprobe-cache']) require('node:fs').rmSync(d,{recursive:true,force:true})\"",
+    "build:css": "node scripts/build-dashboard-css.mjs",
+    "build": "npm run build:css && tsup",
+    "dev": "tsup --watch",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint src tests scripts",
+    "lint:fix": "eslint --fix src tests scripts",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:coverage": "vitest run --coverage",
+    "prepublishOnly": "npm run typecheck && npm run lint && npm run build && npm test",
+    "check": "npm run format:check && npm run lint && npm run typecheck && npm run build && npm test"
+  },
+  "dependencies": {
+    "typescript": "^5.9.3"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@tailwindcss/cli": "^4.3.5",
+    "@types/node": "^22.15.0",
+    "@vitest/coverage-v8": "^3.2.7",
+    "eslint": "^10.17.0",
+    "prettier": "^3.10.3",
+    "tailwindcss": "^4.3.5",
+    "tsup": "^9.0.0",
+    "typescript-eslint": "^8.77.0",
+    "vitest": "^3.2.7"
+  }
+}

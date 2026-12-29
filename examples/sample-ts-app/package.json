@@ -1,0 +1,21 @@
+{
+  "name": "sample-ts-app",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "main": "./dist/index.js",
+  "dependencies": {
+    "axios": "^1.5.0",
+    "lodash": "^4.17.15",
+    "moment": "^2.29.4",
+    "node-fetch": "^3.3.2",
+    "uuid": "^9.0.0"
+  },
+  "devDependencies": {
+    "typescript": "^5.9.0",
+    "vitest": "^3.0.0"
+  },
+  "engines": {
+    "node": ">=16.0.0"
+  }
+}

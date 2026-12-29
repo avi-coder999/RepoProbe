@@ -1,0 +1,802 @@
+{
+  "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
+  "version": "2.1.0",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "RepoProbe",
+          "version": "1.0.0",
+          "informationUri": "https://github.com/YOUR_USERNAME/repoprobe",
+          "rules": [
+            {
+              "id": "RP001",
+              "name": "CircularDependency",
+              "shortDescription": {
+                "text": "Circular dependency between modules"
+              },
+              "fullDescription": {
+                "text": "Modules form a dependency cycle, which increases coupling, hurts tree-shaking, and can cause runtime initialization bugs."
+              },
+              "helpUri": "https://github.com/YOUR_USERNAME/repoprobe/blob/main/docs/cli-reference.md#rules",
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "tags": [
+                  "architecture",
+                  "maintainability"
+                ],
+                "precision": "high"
+              }
+            },
+            {
+              "id": "RP002",
+              "name": "UnusedFile",
+              "shortDescription": {
+                "text": "Unreachable / unused source file"
+              },
+              "fullDescription": {
+                "text": "Source file is not reachable from any detected entrypoint or test file."
+              },
+              "helpUri": "https://github.com/YOUR_USERNAME/repoprobe/blob/main/docs/cli-reference.md#rules",
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "dead-code",
+                  "hygiene"
+                ],
+                "precision": "medium"
+              }
+            },
+            {
+              "id": "RP003",
+              "name": "UnusedExport",
+              "shortDescription": {
+                "text": "Exported symbol with no detected external consumer"
+              },
+              "fullDescription": {
+                "text": "An exported symbol is never imported by another scanned module."
+              },
+              "helpUri": "https://github.com/YOUR_USERNAME/repoprobe/blob/main/docs/cli-reference.md#rules",
+              "defaultConfiguration": {
+                "level": "note"
+              },
+              "properties": {
+                "tags": [
+                  "dead-code",
+                  "hygiene"
+                ],
+                "precision": "medium"
+              }
+            },
+            {
+              "id": "RP004",
+              "name": "UnusedDependency",
+              "shortDescription": {
+                "text": "Declared package dependency appears unused"
+              },
+              "fullDescription": {
+                "text": "A package declared in package.json, requirements.txt, pyproject.toml, or go.mod is not imported by any scanned file."
+              },
+              "helpUri": "https://github.com/YOUR_USERNAME/repoprobe/blob/main/docs/cli-reference.md#rules",
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "dependencies",
+                  "hygiene"
+                ],
+                "precision": "medium"
+              }
+            },
+            {
+              "id": "RP005",
+              "name": "BloatHotspot",
+              "shortDescription": {
+                "text": "Oversized source file or large static asset"
+              },
+              "fullDescription": {
+                "text": "A file exceeds recommended line or byte size thresholds, negatively impacting maintainability or bundle size."
+              },
+              "helpUri": "https://github.com/YOUR_USERNAME/repoprobe/blob/main/docs/cli-reference.md#rules",
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "performance",
+                  "bloat"
+                ],
+                "precision": "high"
+              }
+            },
+            {
+              "id": "RP006",
+              "name": "HighComplexity",
+              "shortDescription": {
+                "text": "High cyclomatic complexity"
+              },
+              "fullDescription": {
+                "text": "A source file exceeds the cyclomatic complexity threshold, making it harder to test and safely modify."
+              },
+              "helpUri": "https://github.com/YOUR_USERNAME/repoprobe/blob/main/docs/cli-reference.md#rules",
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "complexity",
+                  "maintainability"
+                ],
+                "precision": "high"
+              }
+            },
+            {
+              "id": "RP007",
+              "name": "HeavyOrDuplicateDependency",
+              "shortDescription": {
+                "text": "Heavy or overlapping dependency"
+              },
+              "fullDescription": {
+                "text": "A dependency adds significant bundle footprint or duplicates another installed package serving the same purpose."
+              },
+              "helpUri": "https://github.com/YOUR_USERNAME/repoprobe/blob/main/docs/cli-reference.md#rules",
+              "defaultConfiguration": {
+                "level": "note"
+              },
+              "properties": {
+                "tags": [
+                  "performance",
+                  "bundle"
+                ],
+                "precision": "medium"
+              }
+            },
+            {
+              "id": "RP008",
+              "name": "DependencySecurityRisk",
+              "shortDescription": {
+                "text": "Vulnerable, deprecated, or unpinned dependency"
+              },
+              "fullDescription": {
+                "text": "A declared dependency matches an offline security/deprecation advisory or uses an unsafe version specifier."
+              },
+              "helpUri": "https://github.com/YOUR_USERNAME/repoprobe/blob/main/docs/cli-reference.md#rules",
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "dependencies"
+                ],
+                "precision": "high"
+              }
+            },
+            {
+              "id": "RP009",
+              "name": "SecurityPattern",
+              "shortDescription": {
+                "text": "Potential secret or dangerous code sink"
+              },
+              "fullDescription": {
+                "text": "Detected a potential hardcoded credential, committed key file, or dangerous runtime API pattern."
+              },
+              "helpUri": "https://github.com/YOUR_USERNAME/repoprobe/blob/main/docs/cli-reference.md#rules",
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "tags": [
+                  "security"
+                ],
+                "precision": "high"
+              }
+            },
+            {
+              "id": "RP010",
+              "name": "SecurityHygiene",
+              "shortDescription": {
+                "text": "Repository security or reproducibility hygiene issue"
+              },
+              "fullDescription": {
+                "text": "Missing lockfile or end-of-life runtime engine constraint."
+              },
+              "helpUri": "https://github.com/YOUR_USERNAME/repoprobe/blob/main/docs/cli-reference.md#rules",
+              "defaultConfiguration": {
+                "level": "note"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "hygiene"
+                ],
+                "precision": "high"
+              }
+            }
+          ]
+        }
+      },
+      "properties": {
+        "healthScore": 66,
+        "grade": "D",
+        "projectName": "sample-ts-app"
+      },
+      "results": [
+        {
+          "ruleId": "RP008",
+          "level": "error",
+          "message": {
+            "text": "Declared lodash (^4.17.15) in package.json matches offline advisory hint CVE-2021-23337. Suggestion: Upgrade to lodash >=4.17.21 or switch to native ES helpers."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "package.json",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "4a24ab4703cb45a8d1090d59"
+          },
+          "properties": {
+            "category": "security",
+            "severity": "high",
+            "confidence": 88
+          }
+        },
+        {
+          "ruleId": "RP009",
+          "level": "error",
+          "message": {
+            "text": "Detected potentially unsafe pattern at src/legacy/oldFormatter.ts:8. Suggestion: Avoid eval(); use JSON.parse(), safe lookup maps, or a sandboxed parser."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/legacy/oldFormatter.ts",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 8
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "ec4f3e9596943e964cff082a"
+          },
+          "properties": {
+            "category": "security",
+            "severity": "high",
+            "confidence": 72
+          }
+        },
+        {
+          "ruleId": "RP001",
+          "level": "warning",
+          "message": {
+            "text": "Runtime cycle (2 modules): src/services/auth.ts -> src/services/billing.ts -> src/services/auth.ts Suggestion: Extract shared symbols into a leaf module or invert dependency via an interface."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/services/auth.ts",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "96a4f886aa64afa6dfe37802"
+          },
+          "properties": {
+            "category": "architecture",
+            "severity": "medium",
+            "confidence": 100
+          }
+        },
+        {
+          "ruleId": "RP002",
+          "level": "warning",
+          "message": {
+            "text": "src/legacy/oldFormatter.ts appears unreachable (6 LOC, 92% confidence). No file imports this module and it is not reachable from any detected entrypoint. Suggestion: Remove the file if obsolete, or add it to `entrypoints` in repoprobe.config.json."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/legacy/oldFormatter.ts",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "7c3caa7b09b2a09d6bd9c8e0"
+          },
+          "properties": {
+            "category": "hygiene",
+            "severity": "medium",
+            "confidence": 92
+          }
+        },
+        {
+          "ruleId": "RP004",
+          "level": "warning",
+          "message": {
+            "text": "npm package \"node-fetch\" (^3.3.2) in package.json appears unused (88% confidence). Suggestion: Remove \"node-fetch\" from package.json if no longer required."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "package.json",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "01c5034c1f1b88441181530d"
+          },
+          "properties": {
+            "category": "hygiene",
+            "severity": "medium",
+            "confidence": 88
+          }
+        },
+        {
+          "ruleId": "RP004",
+          "level": "warning",
+          "message": {
+            "text": "npm package \"uuid\" (^9.0.0) in package.json appears unused (88% confidence). Suggestion: Remove \"uuid\" from package.json if no longer required."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "package.json",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "01c5034c1f1b88441181530d"
+          },
+          "properties": {
+            "category": "hygiene",
+            "severity": "medium",
+            "confidence": 88
+          }
+        },
+        {
+          "ruleId": "RP007",
+          "level": "warning",
+          "message": {
+            "text": "\"moment\" adds ~72 KB gzip. Moment.js is in maintenance mode and bundles all locales unless carefully pruned. Suggestion: Consider replacing with dayjs (2 KB) or date-fns (tree-shakable) or native Intl/Temporal."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "package.json",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "e6869f91585f10bad5856be4"
+          },
+          "properties": {
+            "category": "performance",
+            "severity": "medium"
+          }
+        },
+        {
+          "ruleId": "RP008",
+          "level": "warning",
+          "message": {
+            "text": "Declared axios (^1.5.0) in package.json matches offline advisory hint CVE-2023-45857. Suggestion: Upgrade to axios >=1.6.0 (or >=1.7.4 for latest security fixes)."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "package.json",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "bbbb1d22c05462d6ecae698b"
+          },
+          "properties": {
+            "category": "security",
+            "severity": "medium",
+            "confidence": 88
+          }
+        },
+        {
+          "ruleId": "RP001",
+          "level": "note",
+          "message": {
+            "text": "Type-only cycle (2 modules): src/models/team.ts -> src/models/user.ts -> src/models/team.ts Suggestion: Extract shared symbols into a leaf module or invert dependency via an interface."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/models/team.ts",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "d253dc45028834b8ce2f1f34"
+          },
+          "properties": {
+            "category": "architecture",
+            "severity": "low",
+            "confidence": 100
+          }
+        },
+        {
+          "ruleId": "RP003",
+          "level": "note",
+          "message": {
+            "text": "Export \"syncExternalLedger\" in src/services/billing.ts:26 is unused (84% confidence). No other module imports this exported symbol. Suggestion: Delete the unused symbol or document it as part of a public entrypoint."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/services/billing.ts",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 26
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "a957aca1d52022842f550005"
+          },
+          "properties": {
+            "category": "hygiene",
+            "severity": "low",
+            "confidence": 84
+          }
+        },
+        {
+          "ruleId": "RP003",
+          "level": "note",
+          "message": {
+            "text": "Export \"calculateLegacyDiscount\" in src/utils/pricing.ts:18 is unused (84% confidence). No other module imports this exported symbol. Suggestion: Delete the unused symbol or document it as part of a public entrypoint."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/utils/pricing.ts",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 18
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "812f6b3a7cb4095b393f98d9"
+          },
+          "properties": {
+            "category": "hygiene",
+            "severity": "low",
+            "confidence": 84
+          }
+        },
+        {
+          "ruleId": "RP003",
+          "level": "note",
+          "message": {
+            "text": "Export \"Session\" in src/services/auth.ts:3 is unused (70% confidence). Exported type is only used internally; consider making it file-local. Suggestion: Remove the `export` keyword to tighten module encapsulation."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/services/auth.ts",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 3
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "2f29a4f0fe7cb017e3c4c37a"
+          },
+          "properties": {
+            "category": "hygiene",
+            "severity": "low",
+            "confidence": 70
+          }
+        },
+        {
+          "ruleId": "RP003",
+          "level": "note",
+          "message": {
+            "text": "Export \"Invoice\" in src/services/billing.ts:6 is unused (70% confidence). Exported type is only used internally; consider making it file-local. Suggestion: Remove the `export` keyword to tighten module encapsulation."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/services/billing.ts",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 6
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "4d9984d150e1e57e03430673"
+          },
+          "properties": {
+            "category": "hygiene",
+            "severity": "low",
+            "confidence": 70
+          }
+        },
+        {
+          "ruleId": "RP007",
+          "level": "note",
+          "message": {
+            "text": "\"lodash\" adds ~25 KB gzip. Full CommonJS lodash prevents tree-shaking and inflates browser bundles. Suggestion: Consider replacing with native ES2022+ array/object helpers or lodash-es (tree-shakable)."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "package.json",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "e6869f91585f10bad5856be4"
+          },
+          "properties": {
+            "category": "performance",
+            "severity": "low"
+          }
+        },
+        {
+          "ruleId": "RP007",
+          "level": "note",
+          "message": {
+            "text": "\"node-fetch\" adds ~14 KB gzip. Redundant on Node.js 20+ where standard fetch is built in. Suggestion: Consider replacing with native global fetch() built into Node.js 18+."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "package.json",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "e6869f91585f10bad5856be4"
+          },
+          "properties": {
+            "category": "performance",
+            "severity": "low"
+          }
+        },
+        {
+          "ruleId": "RP007",
+          "level": "note",
+          "message": {
+            "text": "\"axios\" adds ~13 KB gzip. Often replaceable with built-in fetch for simple REST calls. Suggestion: Consider replacing with native fetch() or ky (~3 KB) if interceptors/retries are needed."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "package.json",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "e6869f91585f10bad5856be4"
+          },
+          "properties": {
+            "category": "performance",
+            "severity": "low"
+          }
+        },
+        {
+          "ruleId": "RP007",
+          "level": "note",
+          "message": {
+            "text": "\"uuid\" adds ~4 KB gzip. UUID v4 generation is native in Web Crypto and Node crypto modules. Suggestion: Consider replacing with crypto.randomUUID() built into Node.js & modern browsers."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "package.json",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "e6869f91585f10bad5856be4"
+          },
+          "properties": {
+            "category": "performance",
+            "severity": "low"
+          }
+        },
+        {
+          "ruleId": "RP007",
+          "level": "note",
+          "message": {
+            "text": "Multiple packages for HTTP clients: axios, node-fetch. Suggestion: Pick one HTTP client (prefer native fetch where possible)."
+          },
+          "partialFingerprints": {
+            "primaryLocationLineHash": "1928b61230b34b8badde774d"
+          },
+          "properties": {
+            "category": "performance",
+            "severity": "low"
+          }
+        },
+        {
+          "ruleId": "RP008",
+          "level": "note",
+          "message": {
+            "text": "Declared moment (^2.29.4) in package.json matches offline advisory hint MAINTENANCE-MOMENT. Suggestion: Consider migrating to dayjs, date-fns, or Luxon."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "package.json",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "c9ab5300f465df74ada7ceae"
+          },
+          "properties": {
+            "category": "security",
+            "severity": "low",
+            "confidence": 88
+          }
+        },
+        {
+          "ruleId": "RP010",
+          "level": "note",
+          "message": {
+            "text": "package.json targets an end-of-life Node.js release (<18). Suggestion: Update engines.node to >=20.0.0 to stay on supported LTS runtimes."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "package.json",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "24d11c6692857dd6fb916c7e"
+          },
+          "properties": {
+            "category": "security",
+            "severity": "low",
+            "confidence": 85
+          }
+        },
+        {
+          "ruleId": "RP010",
+          "level": "note",
+          "message": {
+            "text": "No package-lock.json, pnpm-lock.yaml, yarn.lock, or bun.lock found for reproducible installs. Suggestion: Run npm install / pnpm install / yarn install and commit the generated lockfile."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "package.json",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "c268d83227044c96a47e9571"
+          },
+          "properties": {
+            "category": "security",
+            "severity": "low",
+            "confidence": 90
+          }
+        }
+      ]
+    }
+  ]
+}

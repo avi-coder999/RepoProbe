@@ -1,0 +1,994 @@
+{
+  "schemaVersion": "1.0.0",
+  "toolVersion": "1.0.0",
+  "generatedAt": "2026-12-28T07:48:28.478Z",
+  "rootDir": ".",
+  "projectName": "sample-ts-app",
+  "configSource": null,
+  "stats": {
+    "totalFiles": 8,
+    "totalLines": 101,
+    "codeLines": 75,
+    "commentLines": 4,
+    "blankLines": 22,
+    "totalBytes": 2621,
+    "todoCount": 0,
+    "durationMs": 48,
+    "cacheHits": 0,
+    "cacheMisses": 8,
+    "skippedBinary": 0,
+    "skippedIgnored": 0,
+    "skippedOversized": 0,
+    "skippedSensitiveFiles": []
+  },
+  "languages": [
+    {
+      "language": "typescript",
+      "files": 8,
+      "codeLines": 75,
+      "totalLines": 101,
+      "bytes": 2621,
+      "percentage": 100
+    }
+  ],
+  "score": {
+    "overall": 66,
+    "grade": "D",
+    "categories": [
+      {
+        "name": "architecture",
+        "label": "Architecture",
+        "score": 74,
+        "weight": 0.25,
+        "summary": "1 runtime cycle(s), 1 type-only cycle(s)."
+      },
+      {
+        "name": "hygiene",
+        "label": "Dead Code Hygiene",
+        "score": 50,
+        "weight": 0.25,
+        "summary": "1 unused file(s), 4 unused export(s), 2 unused dep(s)."
+      },
+      {
+        "name": "performance",
+        "label": "Bundle & Bloat",
+        "score": 68,
+        "weight": 0.2,
+        "summary": "0 oversized file(s), 5 heavy package(s), 0 large asset(s)."
+      },
+      {
+        "name": "complexity",
+        "label": "Maintainability",
+        "score": 100,
+        "weight": 0.15,
+        "summary": "0 file(s) exceed complexity 20."
+      },
+      {
+        "name": "security",
+        "label": "Security & Risk",
+        "score": 43,
+        "weight": 0.15,
+        "summary": "6 finding(s) across dependencies and source."
+      }
+    ],
+    "recommendations": [
+      {
+        "priority": 1,
+        "impact": "high",
+        "effort": "low",
+        "category": "security",
+        "title": "Resolve 2 critical/high security finding(s)",
+        "detail": "Rotate any flagged credentials, remove committed secrets, and patch affected dependencies first."
+      },
+      {
+        "priority": 2,
+        "impact": "high",
+        "effort": "medium",
+        "category": "architecture",
+        "title": "Break 1 runtime circular dependency",
+        "detail": "Start with src/services/auth.ts → src/services/billing.ts → src/services/auth.ts by extracting shared types/helpers into a lower-level module.",
+        "command": "repoprobe graph . --cycles-only"
+      },
+      {
+        "priority": 3,
+        "impact": "medium",
+        "effort": "low",
+        "category": "hygiene",
+        "title": "Remove 2 unused dependencies",
+        "detail": "Candidates include: node-fetch, uuid. Pruning cuts install time, attack surface, and bundle size."
+      },
+      {
+        "priority": 4,
+        "impact": "medium",
+        "effort": "low",
+        "category": "hygiene",
+        "title": "Audit & delete 1 unreachable file(s)",
+        "detail": "Top candidate: src/legacy/oldFormatter.ts (92% confidence)."
+      },
+      {
+        "priority": 5,
+        "impact": "medium",
+        "effort": "medium",
+        "category": "performance",
+        "title": "Replace heavy dependency \"moment\" (~72 KB gzip)",
+        "detail": "Consider switching to dayjs (2 KB) or date-fns (tree-shakable) or native Intl/Temporal."
+      }
+    ]
+  },
+  "graph": {
+    "nodes": [
+      {
+        "id": "src/index.ts",
+        "label": "index.ts",
+        "directory": "src",
+        "language": "typescript",
+        "bytes": 398,
+        "lines": 7,
+        "fanIn": 0,
+        "fanOut": 3,
+        "instability": 1,
+        "blastRadius": 0,
+        "complexity": 1,
+        "hotspotScore": 6,
+        "inCycle": false,
+        "isDead": false,
+        "isEntrypoint": true,
+        "isTest": false,
+        "exportsCount": 1
+      },
+      {
+        "id": "src/legacy/oldFormatter.ts",
+        "label": "oldFormatter.ts",
+        "directory": "src",
+        "language": "typescript",
+        "bytes": 310,
+        "lines": 6,
+        "fanIn": 0,
+        "fanOut": 0,
+        "instability": 0,
+        "blastRadius": 0,
+        "complexity": 1,
+        "hotspotScore": 2,
+        "inCycle": false,
+        "isDead": true,
+        "isEntrypoint": false,
+        "isTest": false,
+        "exportsCount": 2
+      },
+      {
+        "id": "src/models/team.ts",
+        "label": "team.ts",
+        "directory": "src",
+        "language": "typescript",
+        "bytes": 99,
+        "lines": 5,
+        "fanIn": 1,
+        "fanOut": 1,
+        "instability": 0.5,
+        "blastRadius": 4,
+        "complexity": 1,
+        "hotspotScore": 5,
+        "inCycle": true,
+        "isDead": false,
+        "isEntrypoint": false,
+        "isTest": false,
+        "exportsCount": 1
+      },
+      {
+        "id": "src/models/user.ts",
+        "label": "user.ts",
+        "directory": "src",
+        "language": "typescript",
+        "bytes": 112,
+        "lines": 6,
+        "fanIn": 3,
+        "fanOut": 1,
+        "instability": 0.25,
+        "blastRadius": 4,
+        "complexity": 1,
+        "hotspotScore": 8,
+        "inCycle": true,
+        "isDead": false,
+        "isEntrypoint": false,
+        "isTest": false,
+        "exportsCount": 1
+      },
+      {
+        "id": "src/services/auth.ts",
+        "label": "auth.ts",
+        "directory": "src",
+        "language": "typescript",
+        "bytes": 260,
+        "lines": 11,
+        "fanIn": 1,
+        "fanOut": 1,
+        "instability": 0.5,
+        "blastRadius": 2,
+        "complexity": 1,
+        "hotspotScore": 5,
+        "inCycle": true,
+        "isDead": false,
+        "isEntrypoint": false,
+        "isTest": false,
+        "exportsCount": 2
+      },
+      {
+        "id": "src/services/billing.ts",
+        "label": "billing.ts",
+        "directory": "src",
+        "language": "typescript",
+        "bytes": 804,
+        "lines": 24,
+        "fanIn": 2,
+        "fanOut": 3,
+        "instability": 0.6,
+        "blastRadius": 2,
+        "complexity": 2,
+        "hotspotScore": 14,
+        "inCycle": true,
+        "isDead": false,
+        "isEntrypoint": false,
+        "isTest": false,
+        "exportsCount": 4
+      },
+      {
+        "id": "src/utils/index.ts",
+        "label": "index.ts",
+        "directory": "src",
+        "language": "typescript",
+        "bytes": 69,
+        "lines": 1,
+        "fanIn": 2,
+        "fanOut": 1,
+        "instability": 0.33,
+        "blastRadius": 3,
+        "complexity": 1,
+        "hotspotScore": 6,
+        "inCycle": false,
+        "isDead": false,
+        "isEntrypoint": false,
+        "isTest": false,
+        "exportsCount": 3
+      },
+      {
+        "id": "src/utils/pricing.ts",
+        "label": "pricing.ts",
+        "directory": "src",
+        "language": "typescript",
+        "bytes": 569,
+        "lines": 15,
+        "fanIn": 1,
+        "fanOut": 0,
+        "instability": 0,
+        "blastRadius": 4,
+        "complexity": 1,
+        "hotspotScore": 4,
+        "inCycle": false,
+        "isDead": false,
+        "isEntrypoint": false,
+        "isTest": false,
+        "exportsCount": 4
+      }
+    ],
+    "edges": [
+      {
+        "from": "src/index.ts",
+        "to": "src/services/billing.ts",
+        "kind": "static",
+        "line": 1,
+        "isCircular": false
+      },
+      {
+        "from": "src/index.ts",
+        "to": "src/utils/index.ts",
+        "kind": "static",
+        "line": 2,
+        "isCircular": false
+      },
+      {
+        "from": "src/index.ts",
+        "to": "src/models/user.ts",
+        "kind": "type-only",
+        "line": 3,
+        "isCircular": false
+      },
+      {
+        "from": "src/models/team.ts",
+        "to": "src/models/user.ts",
+        "kind": "type-only",
+        "line": 1,
+        "isCircular": true
+      },
+      {
+        "from": "src/models/user.ts",
+        "to": "src/models/team.ts",
+        "kind": "type-only",
+        "line": 1,
+        "isCircular": true
+      },
+      {
+        "from": "src/services/auth.ts",
+        "to": "src/services/billing.ts",
+        "kind": "static",
+        "line": 1,
+        "isCircular": true
+      },
+      {
+        "from": "src/services/billing.ts",
+        "to": "src/services/auth.ts",
+        "kind": "static",
+        "line": 2,
+        "isCircular": true
+      },
+      {
+        "from": "src/services/billing.ts",
+        "to": "src/utils/index.ts",
+        "kind": "static",
+        "line": 3,
+        "isCircular": false
+      },
+      {
+        "from": "src/services/billing.ts",
+        "to": "src/models/user.ts",
+        "kind": "type-only",
+        "line": 4,
+        "isCircular": false
+      },
+      {
+        "from": "src/utils/index.ts",
+        "to": "src/utils/pricing.ts",
+        "kind": "re-export",
+        "line": 1,
+        "isCircular": false
+      }
+    ],
+    "cycles": [
+      {
+        "id": "cycle-2",
+        "files": [
+          "src/services/auth.ts",
+          "src/services/billing.ts",
+          "src/services/auth.ts"
+        ],
+        "isTypeOnly": false,
+        "severity": "medium",
+        "sccSize": 2
+      },
+      {
+        "id": "cycle-1",
+        "files": [
+          "src/models/team.ts",
+          "src/models/user.ts",
+          "src/models/team.ts"
+        ],
+        "isTypeOnly": true,
+        "severity": "low",
+        "sccSize": 2
+      }
+    ],
+    "hubs": [
+      {
+        "file": "src/models/user.ts",
+        "fanIn": 3,
+        "fanOut": 1,
+        "blastRadius": 4
+      },
+      {
+        "file": "src/services/billing.ts",
+        "fanIn": 2,
+        "fanOut": 3,
+        "blastRadius": 2
+      },
+      {
+        "file": "src/utils/index.ts",
+        "fanIn": 2,
+        "fanOut": 1,
+        "blastRadius": 3
+      }
+    ],
+    "orphanCount": 1
+  },
+  "deadCode": {
+    "entrypoints": [
+      "src/index.ts"
+    ],
+    "unusedFiles": [
+      {
+        "file": "src/legacy/oldFormatter.ts",
+        "language": "typescript",
+        "bytes": 310,
+        "lines": 6,
+        "confidence": 92,
+        "reason": "No file imports this module and it is not reachable from any detected entrypoint."
+      }
+    ],
+    "unusedExports": [
+      {
+        "file": "src/services/billing.ts",
+        "name": "syncExternalLedger",
+        "kind": "function",
+        "line": 26,
+        "isTypeOnly": false,
+        "usedInternally": false,
+        "confidence": 84,
+        "reason": "No other module imports this exported symbol."
+      },
+      {
+        "file": "src/utils/pricing.ts",
+        "name": "calculateLegacyDiscount",
+        "kind": "function",
+        "line": 18,
+        "isTypeOnly": false,
+        "usedInternally": false,
+        "confidence": 84,
+        "reason": "No other module imports this exported symbol."
+      },
+      {
+        "file": "src/services/auth.ts",
+        "name": "Session",
+        "kind": "interface",
+        "line": 3,
+        "isTypeOnly": true,
+        "usedInternally": true,
+        "confidence": 70,
+        "reason": "Exported type is only used internally; consider making it file-local."
+      },
+      {
+        "file": "src/services/billing.ts",
+        "name": "Invoice",
+        "kind": "interface",
+        "line": 6,
+        "isTypeOnly": true,
+        "usedInternally": true,
+        "confidence": 70,
+        "reason": "Exported type is only used internally; consider making it file-local."
+      }
+    ],
+    "unusedDependencies": [
+      {
+        "name": "node-fetch",
+        "manifest": "package.json",
+        "ecosystem": "npm",
+        "section": "dependencies",
+        "version": "^3.3.2",
+        "confidence": 88,
+        "reason": "Listed in runtime dependencies, but no source file imports it."
+      },
+      {
+        "name": "uuid",
+        "manifest": "package.json",
+        "ecosystem": "npm",
+        "section": "dependencies",
+        "version": "^9.0.0",
+        "confidence": 88,
+        "reason": "Listed in runtime dependencies, but no source file imports it."
+      }
+    ]
+  },
+  "bloat": {
+    "hotspots": [
+      {
+        "file": "src/services/billing.ts",
+        "language": "typescript",
+        "bytes": 804,
+        "lines": {
+          "total": 29,
+          "code": 24,
+          "comment": 0,
+          "blank": 5
+        },
+        "cyclomaticComplexity": 2,
+        "maxNestingDepth": 1,
+        "longestFunction": {
+          "name": "createInvoice",
+          "line": 12,
+          "lines": 9
+        },
+        "fanIn": 2,
+        "fanOut": 3,
+        "hotspotScore": 14,
+        "flags": []
+      },
+      {
+        "file": "src/models/user.ts",
+        "language": "typescript",
+        "bytes": 112,
+        "lines": {
+          "total": 8,
+          "code": 6,
+          "comment": 0,
+          "blank": 2
+        },
+        "cyclomaticComplexity": 1,
+        "maxNestingDepth": 0,
+        "longestFunction": null,
+        "fanIn": 3,
+        "fanOut": 1,
+        "hotspotScore": 8,
+        "flags": []
+      },
+      {
+        "file": "src/index.ts",
+        "language": "typescript",
+        "bytes": 398,
+        "lines": {
+          "total": 10,
+          "code": 7,
+          "comment": 1,
+          "blank": 2
+        },
+        "cyclomaticComplexity": 1,
+        "maxNestingDepth": 0,
+        "longestFunction": {
+          "name": "runCheckout",
+          "line": 6,
+          "lines": 4
+        },
+        "fanIn": 0,
+        "fanOut": 3,
+        "hotspotScore": 6,
+        "flags": []
+      },
+      {
+        "file": "src/utils/index.ts",
+        "language": "typescript",
+        "bytes": 69,
+        "lines": {
+          "total": 2,
+          "code": 1,
+          "comment": 0,
+          "blank": 1
+        },
+        "cyclomaticComplexity": 1,
+        "maxNestingDepth": 0,
+        "longestFunction": null,
+        "fanIn": 2,
+        "fanOut": 1,
+        "hotspotScore": 6,
+        "flags": []
+      },
+      {
+        "file": "src/services/auth.ts",
+        "language": "typescript",
+        "bytes": 260,
+        "lines": {
+          "total": 14,
+          "code": 11,
+          "comment": 0,
+          "blank": 3
+        },
+        "cyclomaticComplexity": 1,
+        "maxNestingDepth": 0,
+        "longestFunction": {
+          "name": "getActiveSession",
+          "line": 8,
+          "lines": 6
+        },
+        "fanIn": 1,
+        "fanOut": 1,
+        "hotspotScore": 5,
+        "flags": []
+      },
+      {
+        "file": "src/models/team.ts",
+        "language": "typescript",
+        "bytes": 99,
+        "lines": {
+          "total": 7,
+          "code": 5,
+          "comment": 0,
+          "blank": 2
+        },
+        "cyclomaticComplexity": 1,
+        "maxNestingDepth": 0,
+        "longestFunction": null,
+        "fanIn": 1,
+        "fanOut": 1,
+        "hotspotScore": 5,
+        "flags": []
+      },
+      {
+        "file": "src/utils/pricing.ts",
+        "language": "typescript",
+        "bytes": 569,
+        "lines": {
+          "total": 21,
+          "code": 15,
+          "comment": 1,
+          "blank": 5
+        },
+        "cyclomaticComplexity": 1,
+        "maxNestingDepth": 0,
+        "longestFunction": {
+          "name": "formatCurrency",
+          "line": 12,
+          "lines": 4
+        },
+        "fanIn": 1,
+        "fanOut": 0,
+        "hotspotScore": 4,
+        "flags": []
+      },
+      {
+        "file": "src/legacy/oldFormatter.ts",
+        "language": "typescript",
+        "bytes": 310,
+        "lines": {
+          "total": 10,
+          "code": 6,
+          "comment": 2,
+          "blank": 2
+        },
+        "cyclomaticComplexity": 1,
+        "maxNestingDepth": 0,
+        "longestFunction": {
+          "name": "evaluateDynamicRule",
+          "line": 6,
+          "lines": 4
+        },
+        "fanIn": 0,
+        "fanOut": 0,
+        "hotspotScore": 2,
+        "flags": []
+      }
+    ],
+    "heavyPackages": [
+      {
+        "name": "moment",
+        "version": "^2.29.4",
+        "manifest": "package.json",
+        "estimatedGzipKb": 72,
+        "alternative": "dayjs (2 KB) or date-fns (tree-shakable) or native Intl/Temporal",
+        "reason": "Moment.js is in maintenance mode and bundles all locales unless carefully pruned."
+      },
+      {
+        "name": "lodash",
+        "version": "^4.17.15",
+        "manifest": "package.json",
+        "estimatedGzipKb": 25,
+        "alternative": "native ES2022+ array/object helpers or lodash-es (tree-shakable)",
+        "reason": "Full CommonJS lodash prevents tree-shaking and inflates browser bundles."
+      },
+      {
+        "name": "node-fetch",
+        "version": "^3.3.2",
+        "manifest": "package.json",
+        "estimatedGzipKb": 14,
+        "alternative": "native global fetch() built into Node.js 18+",
+        "reason": "Redundant on Node.js 20+ where standard fetch is built in."
+      },
+      {
+        "name": "axios",
+        "version": "^1.5.0",
+        "manifest": "package.json",
+        "estimatedGzipKb": 13,
+        "alternative": "native fetch() or ky (~3 KB) if interceptors/retries are needed",
+        "reason": "Often replaceable with built-in fetch for simple REST calls."
+      },
+      {
+        "name": "uuid",
+        "version": "^9.0.0",
+        "manifest": "package.json",
+        "estimatedGzipKb": 4,
+        "alternative": "crypto.randomUUID() built into Node.js & modern browsers",
+        "reason": "UUID v4 generation is native in Web Crypto and Node crypto modules."
+      }
+    ],
+    "duplicateGroups": [
+      {
+        "purpose": "HTTP clients",
+        "packages": [
+          "axios",
+          "node-fetch"
+        ],
+        "recommendation": "Pick one HTTP client (prefer native fetch where possible)."
+      }
+    ],
+    "largeAssets": [],
+    "totalSourceBytes": 2621,
+    "totalAssetBytes": 588
+  },
+  "security": {
+    "findings": [
+      {
+        "ruleId": "RP008",
+        "kind": "advisory",
+        "severity": "high",
+        "title": "Command injection / prototype pollution in lodash <4.17.21",
+        "message": "Declared lodash (^4.17.15) in package.json matches offline advisory hint CVE-2021-23337.",
+        "file": "package.json",
+        "packageName": "lodash",
+        "version": "^4.17.15",
+        "advisoryId": "CVE-2021-23337",
+        "fixHint": "Upgrade to lodash >=4.17.21 or switch to native ES helpers.",
+        "confidence": 88
+      },
+      {
+        "ruleId": "RP009",
+        "kind": "sink",
+        "severity": "high",
+        "title": "Dynamic code execution via eval()",
+        "message": "Detected potentially unsafe pattern at src/legacy/oldFormatter.ts:8.",
+        "file": "src/legacy/oldFormatter.ts",
+        "line": 8,
+        "fixHint": "Avoid eval(); use JSON.parse(), safe lookup maps, or a sandboxed parser.",
+        "confidence": 72
+      },
+      {
+        "ruleId": "RP008",
+        "kind": "advisory",
+        "severity": "medium",
+        "title": "XSRF token exposure in axios <1.6.0",
+        "message": "Declared axios (^1.5.0) in package.json matches offline advisory hint CVE-2023-45857.",
+        "file": "package.json",
+        "packageName": "axios",
+        "version": "^1.5.0",
+        "advisoryId": "CVE-2023-45857",
+        "fixHint": "Upgrade to axios >=1.6.0 (or >=1.7.4 for latest security fixes).",
+        "confidence": 88
+      },
+      {
+        "ruleId": "RP008",
+        "kind": "deprecated",
+        "severity": "low",
+        "title": "Package \"moment\" is in legacy maintenance mode",
+        "message": "Declared moment (^2.29.4) in package.json matches offline advisory hint MAINTENANCE-MOMENT.",
+        "file": "package.json",
+        "packageName": "moment",
+        "version": "^2.29.4",
+        "advisoryId": "MAINTENANCE-MOMENT",
+        "fixHint": "Consider migrating to dayjs, date-fns, or Luxon.",
+        "confidence": 88
+      },
+      {
+        "ruleId": "RP010",
+        "kind": "hygiene",
+        "severity": "low",
+        "title": "Outdated Node.js engine target (>=16.0.0)",
+        "message": "package.json targets an end-of-life Node.js release (<18).",
+        "file": "package.json",
+        "fixHint": "Update engines.node to >=20.0.0 to stay on supported LTS runtimes.",
+        "confidence": 85
+      },
+      {
+        "ruleId": "RP010",
+        "kind": "hygiene",
+        "severity": "low",
+        "title": "Missing JavaScript/Node.js lockfile",
+        "message": "No package-lock.json, pnpm-lock.yaml, yarn.lock, or bun.lock found for reproducible installs.",
+        "file": "package.json",
+        "fixHint": "Run npm install / pnpm install / yarn install and commit the generated lockfile.",
+        "confidence": 90
+      }
+    ],
+    "onlineAuditUsed": false,
+    "lockfilesFound": [],
+    "ecosystemsDetected": [
+      "npm"
+    ]
+  },
+  "issues": [
+    {
+      "ruleId": "RP008",
+      "category": "security",
+      "severity": "high",
+      "title": "Command injection / prototype pollution in lodash <4.17.21",
+      "message": "Declared lodash (^4.17.15) in package.json matches offline advisory hint CVE-2021-23337.",
+      "file": "package.json",
+      "confidence": 88,
+      "suggestion": "Upgrade to lodash >=4.17.21 or switch to native ES helpers."
+    },
+    {
+      "ruleId": "RP009",
+      "category": "security",
+      "severity": "high",
+      "title": "Dynamic code execution via eval()",
+      "message": "Detected potentially unsafe pattern at src/legacy/oldFormatter.ts:8.",
+      "file": "src/legacy/oldFormatter.ts",
+      "line": 8,
+      "confidence": 72,
+      "suggestion": "Avoid eval(); use JSON.parse(), safe lookup maps, or a sandboxed parser."
+    },
+    {
+      "ruleId": "RP001",
+      "category": "architecture",
+      "severity": "medium",
+      "title": "Circular dependency detected",
+      "message": "Runtime cycle (2 modules): src/services/auth.ts -> src/services/billing.ts -> src/services/auth.ts",
+      "file": "src/services/auth.ts",
+      "line": 1,
+      "confidence": 100,
+      "suggestion": "Extract shared symbols into a leaf module or invert dependency via an interface."
+    },
+    {
+      "ruleId": "RP002",
+      "category": "hygiene",
+      "severity": "medium",
+      "title": "Unused file",
+      "message": "src/legacy/oldFormatter.ts appears unreachable (6 LOC, 92% confidence). No file imports this module and it is not reachable from any detected entrypoint.",
+      "file": "src/legacy/oldFormatter.ts",
+      "line": 1,
+      "confidence": 92,
+      "suggestion": "Remove the file if obsolete, or add it to `entrypoints` in repoprobe.config.json."
+    },
+    {
+      "ruleId": "RP004",
+      "category": "hygiene",
+      "severity": "medium",
+      "title": "Unused dependency",
+      "message": "npm package \"node-fetch\" (^3.3.2) in package.json appears unused (88% confidence).",
+      "file": "package.json",
+      "line": 1,
+      "confidence": 88,
+      "suggestion": "Remove \"node-fetch\" from package.json if no longer required."
+    },
+    {
+      "ruleId": "RP004",
+      "category": "hygiene",
+      "severity": "medium",
+      "title": "Unused dependency",
+      "message": "npm package \"uuid\" (^9.0.0) in package.json appears unused (88% confidence).",
+      "file": "package.json",
+      "line": 1,
+      "confidence": 88,
+      "suggestion": "Remove \"uuid\" from package.json if no longer required."
+    },
+    {
+      "ruleId": "RP007",
+      "category": "performance",
+      "severity": "medium",
+      "title": "Heavy dependency hotspot",
+      "message": "\"moment\" adds ~72 KB gzip. Moment.js is in maintenance mode and bundles all locales unless carefully pruned.",
+      "file": "package.json",
+      "line": 1,
+      "suggestion": "Consider replacing with dayjs (2 KB) or date-fns (tree-shakable) or native Intl/Temporal."
+    },
+    {
+      "ruleId": "RP008",
+      "category": "security",
+      "severity": "medium",
+      "title": "XSRF token exposure in axios <1.6.0",
+      "message": "Declared axios (^1.5.0) in package.json matches offline advisory hint CVE-2023-45857.",
+      "file": "package.json",
+      "confidence": 88,
+      "suggestion": "Upgrade to axios >=1.6.0 (or >=1.7.4 for latest security fixes)."
+    },
+    {
+      "ruleId": "RP001",
+      "category": "architecture",
+      "severity": "low",
+      "title": "Type-only circular dependency",
+      "message": "Type-only cycle (2 modules): src/models/team.ts -> src/models/user.ts -> src/models/team.ts",
+      "file": "src/models/team.ts",
+      "line": 1,
+      "confidence": 100,
+      "suggestion": "Extract shared symbols into a leaf module or invert dependency via an interface."
+    },
+    {
+      "ruleId": "RP003",
+      "category": "hygiene",
+      "severity": "low",
+      "title": "Unused export",
+      "message": "Export \"syncExternalLedger\" in src/services/billing.ts:26 is unused (84% confidence). No other module imports this exported symbol.",
+      "file": "src/services/billing.ts",
+      "line": 26,
+      "confidence": 84,
+      "suggestion": "Delete the unused symbol or document it as part of a public entrypoint."
+    },
+    {
+      "ruleId": "RP003",
+      "category": "hygiene",
+      "severity": "low",
+      "title": "Unused export",
+      "message": "Export \"calculateLegacyDiscount\" in src/utils/pricing.ts:18 is unused (84% confidence). No other module imports this exported symbol.",
+      "file": "src/utils/pricing.ts",
+      "line": 18,
+      "confidence": 84,
+      "suggestion": "Delete the unused symbol or document it as part of a public entrypoint."
+    },
+    {
+      "ruleId": "RP003",
+      "category": "hygiene",
+      "severity": "low",
+      "title": "Unused export",
+      "message": "Export \"Session\" in src/services/auth.ts:3 is unused (70% confidence). Exported type is only used internally; consider making it file-local.",
+      "file": "src/services/auth.ts",
+      "line": 3,
+      "confidence": 70,
+      "suggestion": "Remove the `export` keyword to tighten module encapsulation."
+    },
+    {
+      "ruleId": "RP003",
+      "category": "hygiene",
+      "severity": "low",
+      "title": "Unused export",
+      "message": "Export \"Invoice\" in src/services/billing.ts:6 is unused (70% confidence). Exported type is only used internally; consider making it file-local.",
+      "file": "src/services/billing.ts",
+      "line": 6,
+      "confidence": 70,
+      "suggestion": "Remove the `export` keyword to tighten module encapsulation."
+    },
+    {
+      "ruleId": "RP007",
+      "category": "performance",
+      "severity": "low",
+      "title": "Heavy dependency hotspot",
+      "message": "\"lodash\" adds ~25 KB gzip. Full CommonJS lodash prevents tree-shaking and inflates browser bundles.",
+      "file": "package.json",
+      "line": 1,
+      "suggestion": "Consider replacing with native ES2022+ array/object helpers or lodash-es (tree-shakable)."
+    },
+    {
+      "ruleId": "RP007",
+      "category": "performance",
+      "severity": "low",
+      "title": "Heavy dependency hotspot",
+      "message": "\"node-fetch\" adds ~14 KB gzip. Redundant on Node.js 20+ where standard fetch is built in.",
+      "file": "package.json",
+      "line": 1,
+      "suggestion": "Consider replacing with native global fetch() built into Node.js 18+."
+    },
+    {
+      "ruleId": "RP007",
+      "category": "performance",
+      "severity": "low",
+      "title": "Heavy dependency hotspot",
+      "message": "\"axios\" adds ~13 KB gzip. Often replaceable with built-in fetch for simple REST calls.",
+      "file": "package.json",
+      "line": 1,
+      "suggestion": "Consider replacing with native fetch() or ky (~3 KB) if interceptors/retries are needed."
+    },
+    {
+      "ruleId": "RP007",
+      "category": "performance",
+      "severity": "low",
+      "title": "Heavy dependency hotspot",
+      "message": "\"uuid\" adds ~4 KB gzip. UUID v4 generation is native in Web Crypto and Node crypto modules.",
+      "file": "package.json",
+      "line": 1,
+      "suggestion": "Consider replacing with crypto.randomUUID() built into Node.js & modern browsers."
+    },
+    {
+      "ruleId": "RP007",
+      "category": "performance",
+      "severity": "low",
+      "title": "Overlapping dependencies",
+      "message": "Multiple packages for HTTP clients: axios, node-fetch.",
+      "suggestion": "Pick one HTTP client (prefer native fetch where possible)."
+    },
+    {
+      "ruleId": "RP008",
+      "category": "security",
+      "severity": "low",
+      "title": "Package \"moment\" is in legacy maintenance mode",
+      "message": "Declared moment (^2.29.4) in package.json matches offline advisory hint MAINTENANCE-MOMENT.",
+      "file": "package.json",
+      "confidence": 88,
+      "suggestion": "Consider migrating to dayjs, date-fns, or Luxon."
+    },
+    {
+      "ruleId": "RP010",
+      "category": "security",
+      "severity": "low",
+      "title": "Outdated Node.js engine target (>=16.0.0)",
+      "message": "package.json targets an end-of-life Node.js release (<18).",
+      "file": "package.json",
+      "confidence": 85,
+      "suggestion": "Update engines.node to >=20.0.0 to stay on supported LTS runtimes."
+    },
+    {
+      "ruleId": "RP010",
+      "category": "security",
+      "severity": "low",
+      "title": "Missing JavaScript/Node.js lockfile",
+      "message": "No package-lock.json, pnpm-lock.yaml, yarn.lock, or bun.lock found for reproducible installs.",
+      "file": "package.json",
+      "confidence": 90,
+      "suggestion": "Run npm install / pnpm install / yarn install and commit the generated lockfile."
+    }
+  ],
+  "gate": {
+    "passed": true,
+    "violations": []
+  }
+}

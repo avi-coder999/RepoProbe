@@ -1,0 +1,52 @@
+name: Bug Report
+description: Report a crash, false positive, or unexpected behavior in RepoProbe
+title: '[Bug]: '
+labels: ['bug', 'triage']
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting a bug! Please include enough detail for us to reproduce the issue quickly.
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened?
+      description: A clear summary of the bug (e.g., false positive dead export, missed cycle, CLI crash).
+      placeholder: Expected `src/utils.ts` export `formatDate` to be marked as used...
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Minimal reproduction
+      description: Command run and minimal code snippet or fixture structure.
+      placeholder: |
+        ```bash
+        npx repoprobe scan . --no-cache
+        ```
+    validations:
+      required: true
+  - type: dropdown
+    id: language
+    attributes:
+      label: Target language
+      options:
+        - JavaScript / TypeScript
+        - Python
+        - Go
+        - Multi-language / CLI / Dashboard
+    validations:
+      required: true
+  - type: input
+    id: versions
+    attributes:
+      label: Environment
+      description: RepoProbe version, Node.js / Bun version, and OS.
+      placeholder: 'repoprobe 1.0.0, Node 22.11.0, macOS 15'
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Relevant output
+      render: shell

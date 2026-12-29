@@ -1,0 +1,29 @@
+# Dependencies
+node_modules/
+
+# Build & test outputs
+dist/
+coverage/
+.vite/
+
+# RepoProbe local artifacts & cache
+.repoprobe-cache/
+repoprobe-report.*
+repoprobe-pack.*
+*.sarif
+
+# Keep committed example outputs
+!examples/repoprobe-report.*
+!examples/repoprobe-pack.*
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+*.log
+.vscode/*
+!.vscode/settings.json
+!.vscode/extensions.json
+.idea/
+.env
+.env.*
+!.env.example

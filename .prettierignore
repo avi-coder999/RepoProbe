@@ -1,0 +1,7 @@
+dist/
+coverage/
+node_modules/
+.repoprobe-cache/
+examples/
+src/reporters/dashboard/compiledCss.ts
+package-lock.json

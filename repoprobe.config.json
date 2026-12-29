@@ -1,0 +1,17 @@
+{
+  "ignore": ["examples/**", "dist/**", "coverage/**", "src/reporters/dashboard/compiledCss.ts"],
+  "entrypoints": ["src/index.ts", "src/cli/index.ts", "scripts/**"],
+  "cache": true,
+  "thresholds": {
+    "minScore": 70,
+    "maxCycles": 0,
+    "maxFileLines": 700,
+    "maxFileBytes": 30720,
+    "maxComplexity": 30,
+    "minDeadCodeConfidence": 60,
+    "failOn": "critical"
+  },
+  "rules": {
+    "RP003": "low"
+  }
+}
