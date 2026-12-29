@@ -11,6 +11,7 @@ coverage/
 repoprobe-report.*
 repoprobe-pack.*
 *.sarif
+!examples/*.sarif
 
 # Keep committed example outputs
 !examples/repoprobe-report.*

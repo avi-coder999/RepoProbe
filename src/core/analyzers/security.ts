@@ -107,6 +107,67 @@ const DANGEROUS_SINKS: SinkPattern[] = [
   },
 ];
 
+/**
+ * Strip quoted string literals and inline block/line comments on a single line
+ * so dangerous-sink regexes do not falsely flag documentation or log messages.
+ * (Secret detection still inspects the raw line because credentials live in strings.)
+ */
+export function stripStringsAndInlineComments(line: string): string {
+  let out = '';
+  let i = 0;
+  let inQuote: string | null = null;
+  let inBlock = false;
+
+  while (i < line.length) {
+    const ch = line[i] ?? '';
+    const next = line[i + 1] ?? '';
+
+    if (inBlock) {
+      if (ch === '*' && next === '/') {
+        inBlock = false;
+        out += ' ';
+        i += 2;
+      } else {
+        i += 1;
+      }
+      continue;
+    }
+
+    if (inQuote) {
+      if (ch === '\\' && i + 1 < line.length) {
+        i += 2;
+        continue;
+      }
+      if (ch === inQuote) {
+        inQuote = null;
+        out += ch;
+      }
+      i += 1;
+      continue;
+    }
+
+    if (ch === '/' && next === '*') {
+      inBlock = true;
+      i += 2;
+      continue;
+    }
+    if (ch === '/' && next === '/') {
+      break;
+    }
+    if (ch === '"' || ch === "'" || ch === '`') {
+      inQuote = ch;
+      out += ch;
+      i += 1;
+      continue;
+    }
+
+    out += ch;
+    i += 1;
+  }
+
+  return out;
+}
+
 /** Mask a secret string completely so no raw credential ever enters reports. */
 export function redactSnippet(line: string, match: string): string {
   const prefix = match.slice(0, 4);
@@ -373,9 +434,10 @@ export async function analyzeSecurity(input: SecurityScanInput): Promise<Securit
       }
 
       if (src.isTestFile) continue; // Skip noisy sink checks in unit tests
+      const sinkLine = stripStringsAndInlineComments(line);
       for (const sink of DANGEROUS_SINKS) {
         if (!sink.languages.includes(src.language)) continue;
-        if (sink.regex.test(line)) {
+        if (sink.regex.test(sinkLine)) {
           // Avoid self-flagging regex literal definitions in static analyzers
           if (src.relativePath.includes('security.ts')) continue;
           findings.push({

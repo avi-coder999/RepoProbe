@@ -51,7 +51,11 @@ environments.
 ## Enforcement
 
 Instances of abusive, harassing, or otherwise unacceptable behavior may be
-reported to the community leadership at `conduct@example.com` (replace with your maintainer email). All complaints
+reported privately to the repository maintainer via
+[GitHub Private Vulnerability Reporting / Security Advisories](https://github.com/avi-coder999/RepoProbe/security/advisories/new)
+(or by opening an issue at
+[https://github.com/avi-coder999/RepoProbe/issues](https://github.com/avi-coder999/RepoProbe/issues)
+without sharing personal contact details). All complaints
 will be reviewed and investigated promptly and fairly.
 
 ## Attribution

@@ -111,6 +111,10 @@ export function calculateHealthScore(input: ScoreInputs): HealthScore {
       label: 'Architecture',
       score: architecture,
       weight: 0.25,
+      rawPenalty: Number(archPenalty.toFixed(2)),
+      scale: 75,
+      deduction: 100 - architecture,
+      weightedContribution: Number((architecture * 0.25).toFixed(2)),
       summary:
         graph.cycles.length === 0
           ? 'No circular dependencies detected.'
@@ -121,6 +125,10 @@ export function calculateHealthScore(input: ScoreInputs): HealthScore {
       label: 'Dead Code Hygiene',
       score: hygiene,
       weight: 0.25,
+      rawPenalty: Number(hygienePenalty.toFixed(2)),
+      scale: 70,
+      deduction: 100 - hygiene,
+      weightedContribution: Number((hygiene * 0.25).toFixed(2)),
       summary: `${deadCode.unusedFiles.length} unused file(s), ${deadCode.unusedExports.length} unused export(s), ${deadCode.unusedDependencies.length} unused dep(s).`,
     },
     {
@@ -128,6 +136,10 @@ export function calculateHealthScore(input: ScoreInputs): HealthScore {
       label: 'Bundle & Bloat',
       score: performance,
       weight: 0.2,
+      rawPenalty: Number(perfPenalty.toFixed(2)),
+      scale: 75,
+      deduction: 100 - performance,
+      weightedContribution: Number((performance * 0.2).toFixed(2)),
       summary: `${oversizedCount} oversized file(s), ${bloat.heavyPackages.length} heavy package(s), ${bloat.largeAssets.length} large asset(s).`,
     },
     {
@@ -135,6 +147,10 @@ export function calculateHealthScore(input: ScoreInputs): HealthScore {
       label: 'Maintainability',
       score: complexity,
       weight: 0.15,
+      rawPenalty: Number(compPenalty.toFixed(2)),
+      scale: 65,
+      deduction: 100 - complexity,
+      weightedContribution: Number((complexity * 0.15).toFixed(2)),
       summary: `${complexFiles} file(s) exceed complexity ${thresholds.maxComplexity}.`,
     },
     {
@@ -142,6 +158,10 @@ export function calculateHealthScore(input: ScoreInputs): HealthScore {
       label: 'Security & Risk',
       score: secScore,
       weight: 0.15,
+      rawPenalty: Number(secPenalty.toFixed(2)),
+      scale: 60,
+      deduction: 100 - secScore,
+      weightedContribution: Number((secScore * 0.15).toFixed(2)),
       summary:
         security.findings.length === 0
           ? 'No offline security issues detected.'

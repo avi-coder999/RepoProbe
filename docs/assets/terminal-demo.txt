@@ -1,0 +1,61 @@
+$ npx repoprobe scan examples/sample-ts-app --no-cache
+
+◆ RepoProbe v1.0.0  —  sample-ts-app
+8 files • 75 code lines • 2.6 KB • 72 ms
+
+  Health Score   66/100  D   ██████████████████░░░░░░░░░░
+
+  Architecture          74  ███████████████░░░░░   -26 pts, 25% wt  1 runtime cycle(s), 1 type-only cycle(s).
+  Dead Code Hygiene     50  ██████████░░░░░░░░░░   -50 pts, 25% wt  1 unused file(s), 4 unused export(s), 2 unused dep(s).
+  Bundle & Bloat        68  ██████████████░░░░░░   -32 pts, 20% wt  0 oversized file(s), 5 heavy package(s), 0 large asset(s).
+  Maintainability      100  ████████████████████     0 pts, 15% wt  0 file(s) exceed complexity 20.
+  Security & Risk       43  █████████░░░░░░░░░░░   -57 pts, 15% wt  6 finding(s) across dependencies and source.
+  Weighted sum: 18.5 + 12.5 + 13.6 + 15.0 + 6.5 → 66/100
+
+  Languages: typescript 100% (8)
+
+Circular Dependencies (1 runtime, 1 type-only)
+  [run ] src/services/auth.ts → src/services/billing.ts → src/services/auth.ts
+  [type] src/models/team.ts → src/models/user.ts → src/models/team.ts
+
+Dead Code & Unused Symbols (1 files, 4 exports, 2 deps)
+  Unused files:
+    • src/legacy/oldFormatter.ts (6L, 92% conf)
+  Unused dependencies:
+    • node-fetch (npm dependencies, 88% conf)
+    • uuid (npm dependencies, 88% conf)
+  Unused exports:
+    • src/services/billing.ts:26 syncExternalLedger (function, 84% conf)
+    • src/utils/pricing.ts:18 calculateLegacyDiscount (function, 84% conf)
+    • src/services/auth.ts:3 Session (interface, 70% conf)
+    • src/services/billing.ts:6 Invoice (interface, 70% conf)
+
+Bloat & Complexity Hotspots
+  ✓ No major complexity or bloat hotspots found.
+  Heavy packages:
+    ▲ moment ~72 KB gzip → consider dayjs (2 KB) or date-fns (tree-shakable) or native Intl/Temporal
+    ▲ lodash ~25 KB gzip → consider native ES2022+ array/object helpers or lodash-es (tree-shakable)
+    ▲ node-fetch ~14 KB gzip → consider native global fetch() built into Node.js 18+
+    ▲ axios ~13 KB gzip → consider native fetch() or ky (~3 KB) if interceptors/retries are needed
+    ▲ uuid ~4 KB gzip → consider crypto.randomUUID() built into Node.js & modern browsers
+    ≈ Overlapping HTTP clients: axios, node-fetch
+
+Security & Risk (6 finding(s))
+  HIGH   Command injection / prototype pollution in lodash <4.17.21 (package.json)
+  HIGH   Dynamic code execution via eval() (src/legacy/oldFormatter.ts:8)
+  MED    XSRF token exposure in axios <1.6.0 (package.json)
+  LOW    Package "moment" is in legacy maintenance mode (package.json)
+  LOW    Outdated Node.js engine target (>=16.0.0) (package.json)
+  LOW    Missing JavaScript/Node.js lockfile (package.json)
+
+Top Recommended Actions
+  1. Resolve 2 critical/high security finding(s)
+     Rotate any flagged credentials, remove committed secrets, and patch affected dependencies first.
+  2. Break 1 runtime circular dependency
+     Start with src/services/auth.ts → src/services/billing.ts → src/services/auth.ts by extracting shared types/helpers into a lower-level module.
+  3. Remove 2 unused dependencies
+     Candidates include: node-fetch, uuid. Pruning cuts install time, attack surface, and bundle size.
+  4. Audit & delete 1 unreachable file(s)
+     Top candidate: src/legacy/oldFormatter.ts (92% confidence).
+
+Tip: Run `repoprobe --html` for the interactive graph dashboard, or `repoprobe --pack` for AI context.

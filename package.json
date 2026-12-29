@@ -16,13 +16,13 @@
     "python",
     "golang"
   ],
-  "homepage": "https://github.com/YOUR_USERNAME/repoprobe#readme",
+  "homepage": "https://github.com/avi-coder999/RepoProbe#readme",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/YOUR_USERNAME/repoprobe.git"
+    "url": "git+https://github.com/avi-coder999/RepoProbe.git"
   },
   "bugs": {
-    "url": "https://github.com/YOUR_USERNAME/repoprobe/issues"
+    "url": "https://github.com/avi-coder999/RepoProbe/issues"
   },
   "license": "MIT",
   "author": "RepoProbe Contributors",

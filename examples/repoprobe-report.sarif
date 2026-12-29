@@ -7,7 +7,7 @@
         "driver": {
           "name": "RepoProbe",
           "version": "1.0.0",
-          "informationUri": "https://github.com/YOUR_USERNAME/repoprobe",
+          "informationUri": "https://github.com/avi-coder999/RepoProbe",
           "rules": [
             {
               "id": "RP001",
@@ -18,7 +18,7 @@
               "fullDescription": {
                 "text": "Modules form a dependency cycle, which increases coupling, hurts tree-shaking, and can cause runtime initialization bugs."
               },
-              "helpUri": "https://github.com/YOUR_USERNAME/repoprobe/blob/main/docs/cli-reference.md#rules",
+              "helpUri": "https://github.com/avi-coder999/RepoProbe/blob/main/docs/cli-reference.md#rules",
               "defaultConfiguration": {
                 "level": "error"
               },
@@ -39,7 +39,7 @@
               "fullDescription": {
                 "text": "Source file is not reachable from any detected entrypoint or test file."
               },
-              "helpUri": "https://github.com/YOUR_USERNAME/repoprobe/blob/main/docs/cli-reference.md#rules",
+              "helpUri": "https://github.com/avi-coder999/RepoProbe/blob/main/docs/cli-reference.md#rules",
               "defaultConfiguration": {
                 "level": "warning"
               },
@@ -60,7 +60,7 @@
               "fullDescription": {
                 "text": "An exported symbol is never imported by another scanned module."
               },
-              "helpUri": "https://github.com/YOUR_USERNAME/repoprobe/blob/main/docs/cli-reference.md#rules",
+              "helpUri": "https://github.com/avi-coder999/RepoProbe/blob/main/docs/cli-reference.md#rules",
               "defaultConfiguration": {
                 "level": "note"
               },
@@ -81,7 +81,7 @@
               "fullDescription": {
                 "text": "A package declared in package.json, requirements.txt, pyproject.toml, or go.mod is not imported by any scanned file."
               },
-              "helpUri": "https://github.com/YOUR_USERNAME/repoprobe/blob/main/docs/cli-reference.md#rules",
+              "helpUri": "https://github.com/avi-coder999/RepoProbe/blob/main/docs/cli-reference.md#rules",
               "defaultConfiguration": {
                 "level": "warning"
               },
@@ -102,7 +102,7 @@
               "fullDescription": {
                 "text": "A file exceeds recommended line or byte size thresholds, negatively impacting maintainability or bundle size."
               },
-              "helpUri": "https://github.com/YOUR_USERNAME/repoprobe/blob/main/docs/cli-reference.md#rules",
+              "helpUri": "https://github.com/avi-coder999/RepoProbe/blob/main/docs/cli-reference.md#rules",
               "defaultConfiguration": {
                 "level": "warning"
               },
@@ -123,7 +123,7 @@
               "fullDescription": {
                 "text": "A source file exceeds the cyclomatic complexity threshold, making it harder to test and safely modify."
               },
-              "helpUri": "https://github.com/YOUR_USERNAME/repoprobe/blob/main/docs/cli-reference.md#rules",
+              "helpUri": "https://github.com/avi-coder999/RepoProbe/blob/main/docs/cli-reference.md#rules",
               "defaultConfiguration": {
                 "level": "warning"
               },
@@ -144,7 +144,7 @@
               "fullDescription": {
                 "text": "A dependency adds significant bundle footprint or duplicates another installed package serving the same purpose."
               },
-              "helpUri": "https://github.com/YOUR_USERNAME/repoprobe/blob/main/docs/cli-reference.md#rules",
+              "helpUri": "https://github.com/avi-coder999/RepoProbe/blob/main/docs/cli-reference.md#rules",
               "defaultConfiguration": {
                 "level": "note"
               },
@@ -165,7 +165,7 @@
               "fullDescription": {
                 "text": "A declared dependency matches an offline security/deprecation advisory or uses an unsafe version specifier."
               },
-              "helpUri": "https://github.com/YOUR_USERNAME/repoprobe/blob/main/docs/cli-reference.md#rules",
+              "helpUri": "https://github.com/avi-coder999/RepoProbe/blob/main/docs/cli-reference.md#rules",
               "defaultConfiguration": {
                 "level": "error"
               },
@@ -186,7 +186,7 @@
               "fullDescription": {
                 "text": "Detected a potential hardcoded credential, committed key file, or dangerous runtime API pattern."
               },
-              "helpUri": "https://github.com/YOUR_USERNAME/repoprobe/blob/main/docs/cli-reference.md#rules",
+              "helpUri": "https://github.com/avi-coder999/RepoProbe/blob/main/docs/cli-reference.md#rules",
               "defaultConfiguration": {
                 "level": "error"
               },
@@ -206,7 +206,7 @@
               "fullDescription": {
                 "text": "Missing lockfile or end-of-life runtime engine constraint."
               },
-              "helpUri": "https://github.com/YOUR_USERNAME/repoprobe/blob/main/docs/cli-reference.md#rules",
+              "helpUri": "https://github.com/avi-coder999/RepoProbe/blob/main/docs/cli-reference.md#rules",
               "defaultConfiguration": {
                 "level": "note"
               },

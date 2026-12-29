@@ -14,14 +14,14 @@ escaping bugs in the generated dashboard, path traversal in the file crawler,
 command injection, or ReDoS in pattern matching), **please do not open a public
 issue**.
 
-Instead, report it privately via one of the following channels:
+Instead, report it privately via **GitHub Private Vulnerability Reporting**:
 
-1. **GitHub Security Advisories**: Open a private draft advisory in the
-   repository's **Security** tab.
-2. **Email**: Send details to `security@example.com` (replace with your maintainer email) with:
-   - Affected version and runtime (Node.js / Bun version, OS)
-   - Minimal reproduction steps or fixture repository
-   - Potential impact and suggested fix (if known)
+- Open a private draft advisory at
+  [https://github.com/avi-coder999/RepoProbe/security/advisories/new](https://github.com/avi-coder999/RepoProbe/security/advisories/new)
+  and include:
+  - Affected version and runtime (Node.js / Bun version, OS)
+  - Minimal reproduction steps or fixture repository
+  - Potential impact and suggested fix (if known)
 
 ## Response Timeline
 

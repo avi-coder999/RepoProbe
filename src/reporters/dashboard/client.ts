@@ -100,6 +100,8 @@ export const DASHBOARD_CLIENT_JS = String.raw`(() => {
 
     const catCards = report.score.categories.map((c) => {
       const cc = scoreColor(c.score);
+      const ded = c.deduction > 0 ? '-' + c.deduction + ' pts' : '0 pts';
+      const contrib = typeof c.weightedContribution === 'number' ? c.weightedContribution.toFixed(2) : (c.score * c.weight).toFixed(2);
       return '<div class="rounded-xl border border-slate-800 bg-slate-900/70 p-4">' +
         '<div class="flex items-center justify-between mb-2">' +
           '<span class="text-sm font-medium text-slate-200">' + esc(c.label) + '</span>' +
@@ -108,6 +110,7 @@ export const DASHBOARD_CLIENT_JS = String.raw`(() => {
         '<div class="flex items-baseline gap-2 mb-2">' +
           '<span class="text-2xl font-bold" style="color:' + cc + '">' + c.score + '</span>' +
           '<span class="text-xs text-slate-400">/100</span>' +
+          '<span class="ml-auto text-[11px] font-mono ' + (c.deduction > 0 ? 'text-amber-300' : 'text-emerald-400') + '">' + ded + ' &middot; +' + contrib + '</span>' +
         '</div>' +
         '<div class="w-full h-2 rounded-full bg-slate-800 overflow-hidden mb-2">' +
           '<div class="h-full rounded-full" style="width:' + c.score + '%;background:' + cc + '"></div>' +

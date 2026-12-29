@@ -10,7 +10,7 @@ Requirements:
 - **npm 10+**
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/repoprobe.git
+git clone https://github.com/avi-coder999/RepoProbe.git
 cd repoprobe
 npm install
 npm run build

@@ -168,6 +168,10 @@ export interface CategoryScore {
   label: string;
   score: number;
   weight: number;
+  rawPenalty: number;
+  scale: number;
+  deduction: number;
+  weightedContribution: number;
   summary: string;
 }
 

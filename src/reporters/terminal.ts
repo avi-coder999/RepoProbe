@@ -59,12 +59,18 @@ export function renderTerminalReport(
   for (const cat of report.score.categories) {
     const label = cat.label.padEnd(20);
     const scoreStr = String(cat.score).padStart(3);
+    const dedStr = (cat.deduction > 0 ? `-${cat.deduction}` : ' 0').padStart(4);
+    const wtStr = `${Math.round(cat.weight * 100)}%`.padStart(3);
     const coloredScore =
       cat.score >= 85 ? s.green(scoreStr) : cat.score >= 65 ? s.yellow(scoreStr) : s.red(scoreStr);
     lines.push(
-      `  ${s.dim(label)} ${coloredScore}  ${bar(cat.score, 20, s)}  ${s.dim(cat.summary)}`,
+      `  ${s.dim(label)} ${coloredScore}  ${bar(cat.score, 20, s)}  ${s.dim(`${dedStr} pts, ${wtStr} wt`)}  ${s.dim(cat.summary)}`,
     );
   }
+  const weightedSum = report.score.categories
+    .map((c) => `${c.weightedContribution.toFixed(1)}`)
+    .join(' + ');
+  lines.push(s.dim(`  Weighted sum: ${weightedSum} → ${report.score.overall}/100`));
   lines.push('');
 
   // Languages

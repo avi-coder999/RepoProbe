@@ -13,7 +13,7 @@ interface SarifRule {
 }
 
 const RULES_HELP_URI =
-  'https://github.com/YOUR_USERNAME/repoprobe/blob/main/docs/cli-reference.md#rules';
+  'https://github.com/avi-coder999/RepoProbe/blob/main/docs/cli-reference.md#rules';
 
 const SARIF_RULES: SarifRule[] = [
   {
@@ -152,7 +152,7 @@ export function renderSarifReport(report: ScanReport): string {
           driver: {
             name: 'RepoProbe',
             version: report.toolVersion,
-            informationUri: 'https://github.com/YOUR_USERNAME/repoprobe',
+            informationUri: 'https://github.com/avi-coder999/RepoProbe',
             rules: SARIF_RULES,
           },
         },
